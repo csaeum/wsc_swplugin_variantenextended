@@ -1,0 +1,289 @@
+{% block wsc_varianten_extended_index %}
+    <sw-page class="wsc-varianten-extended-index">
+        {% block wsc_varianten_extended_index_content %}
+            <template #content>
+
+                {# ============ Karte 1: Variantenposition-Sync ============ #}
+                {% block wsc_varianten_extended_index_sync_card %}
+                    <sw-card :title="$tc('wsc-varianten-extended.sync.cardTitle')" :isLoading="syncIsLoading">
+                        <sw-container columns="1fr" gap="20px">
+
+                            <sw-single-select
+                                :value="syncMode"
+                                :options="modeOptions"
+                                :label="$tc('wsc-varianten-extended.common.modeLabel')"
+                                :disabled="syncIsLoading"
+                                @update:value="onSyncModeChange">
+                            </sw-single-select>
+
+                            <sw-entity-multi-select
+                                v-if="syncMode === 'selected'"
+                                :entityCollection="syncProducts"
+                                :criteria="productCriteria"
+                                labelProperty="name"
+                                :label="$tc('wsc-varianten-extended.common.productsLabel')"
+                                :placeholder="$tc('wsc-varianten-extended.common.productsPlaceholder')"
+                                :disabled="syncIsLoading"
+                                @update:entityCollection="onSyncProductsChange">
+                            </sw-entity-multi-select>
+
+                            <sw-switch-field
+                                :value="syncDryRun"
+                                @update:value="syncDryRun = $event"
+                                :label="$tc('wsc-varianten-extended.common.dryRunLabel')"
+                                :disabled="syncIsLoading">
+                            </sw-switch-field>
+
+                            <sw-alert
+                                v-if="syncShowConfirm"
+                                variant="warning"
+                                :title="$tc('wsc-varianten-extended.common.allConfirmTitle')">
+                                {{ $tc('wsc-varianten-extended.common.allConfirmText') }}
+                                <div class="wsc-varianten-extended-index__confirm-actions">
+                                    <sw-button variant="danger" @click="onSyncConfirmAll">
+                                        {{ $tc('wsc-varianten-extended.common.allConfirmButton') }}
+                                    </sw-button>
+                                    <sw-button @click="syncShowConfirm = false">
+                                        {{ $tc('wsc-varianten-extended.common.cancelButton') }}
+                                    </sw-button>
+                                </div>
+                            </sw-alert>
+
+                            <sw-button
+                                v-if="!syncShowConfirm"
+                                variant="primary"
+                                :disabled="syncIsLoading"
+                                @click="onSyncExecute">
+                                {{ syncDryRun ? $tc('wsc-varianten-extended.common.previewButton') : $tc('wsc-varianten-extended.sync.executeButton') }}
+                            </sw-button>
+
+                        </sw-container>
+
+                        {% block wsc_varianten_extended_index_sync_results %}
+                            <template v-if="syncShowResults">
+                                <sw-container class="wsc-varianten-extended-index__results" columns="repeat(auto-fit, minmax(160px, 1fr))" gap="20px">
+                                    <sw-card class="wsc-varianten-extended-index__stat-card">
+                                        <h3>{{ $tc('wsc-varianten-extended.sync.updatedLabel') }}</h3>
+                                        <p class="wsc-varianten-extended-index__stat-value wsc-varianten-extended-index__stat-value--updated">{{ syncResult.updatedCount }}</p>
+                                    </sw-card>
+                                    <sw-card class="wsc-varianten-extended-index__stat-card">
+                                        <h3>{{ $tc('wsc-varianten-extended.sync.unchangedLabel') }}</h3>
+                                        <p class="wsc-varianten-extended-index__stat-value">{{ syncResult.unchangedCount }}</p>
+                                    </sw-card>
+                                    <sw-card class="wsc-varianten-extended-index__stat-card">
+                                        <h3>{{ $tc('wsc-varianten-extended.sync.skippedLabel') }}</h3>
+                                        <p class="wsc-varianten-extended-index__stat-value">{{ syncResult.skippedCount }}</p>
+                                    </sw-card>
+                                </sw-container>
+
+                                <sw-alert v-if="syncDryRun" variant="info" :title="$tc('wsc-varianten-extended.sync.dryRunInfoTitle')">
+                                    {{ $tc('wsc-varianten-extended.sync.dryRunInfoText') }}
+                                </sw-alert>
+                                <sw-alert v-else variant="success" :title="$tc('wsc-varianten-extended.sync.completeTitle')">
+                                    {{ $tc('wsc-varianten-extended.sync.completeText') }}
+                                </sw-alert>
+
+                                <sw-button @click="onSyncReset">{{ $tc('wsc-varianten-extended.common.resetButton') }}</sw-button>
+                            </template>
+                        {% endblock %}
+                    </sw-card>
+                {% endblock %}
+
+                {# ============ Karte 2: Varianten-Updater ============ #}
+                {% block wsc_varianten_extended_index_updater_card %}
+                    <sw-card :title="$tc('wsc-varianten-extended.updater.cardTitle')" :isLoading="updaterIsLoading">
+                        <sw-container columns="1fr" gap="20px">
+
+                            <sw-single-select
+                                :value="updaterMode"
+                                :options="modeOptions"
+                                :label="$tc('wsc-varianten-extended.common.modeLabel')"
+                                :disabled="updaterIsLoading"
+                                @update:value="onUpdaterModeChange">
+                            </sw-single-select>
+
+                            <sw-entity-multi-select
+                                v-if="updaterMode === 'selected'"
+                                :entityCollection="updaterProducts"
+                                :criteria="productCriteria"
+                                labelProperty="name"
+                                :label="$tc('wsc-varianten-extended.common.productsLabel')"
+                                :placeholder="$tc('wsc-varianten-extended.common.productsPlaceholder')"
+                                :disabled="updaterIsLoading"
+                                @update:entityCollection="onUpdaterProductsChange">
+                            </sw-entity-multi-select>
+
+                            <sw-switch-field
+                                :value="updaterDryRun"
+                                @update:value="updaterDryRun = $event"
+                                :label="$tc('wsc-varianten-extended.common.dryRunLabel')"
+                                :disabled="updaterIsLoading">
+                            </sw-switch-field>
+
+                            <sw-alert
+                                v-if="updaterShowConfirm"
+                                variant="warning"
+                                :title="$tc('wsc-varianten-extended.common.allConfirmTitle')">
+                                {{ $tc('wsc-varianten-extended.common.allConfirmText') }}
+                                <div class="wsc-varianten-extended-index__confirm-actions">
+                                    <sw-button variant="danger" @click="onUpdaterConfirmAll">
+                                        {{ $tc('wsc-varianten-extended.common.allConfirmButton') }}
+                                    </sw-button>
+                                    <sw-button @click="updaterShowConfirm = false">
+                                        {{ $tc('wsc-varianten-extended.common.cancelButton') }}
+                                    </sw-button>
+                                </div>
+                            </sw-alert>
+
+                            <sw-button
+                                v-if="!updaterShowConfirm"
+                                variant="primary"
+                                :disabled="updaterIsLoading"
+                                @click="onUpdaterExecute">
+                                {{ updaterDryRun ? $tc('wsc-varianten-extended.common.previewButton') : $tc('wsc-varianten-extended.updater.executeButton') }}
+                            </sw-button>
+
+                        </sw-container>
+
+                        {% block wsc_varianten_extended_index_updater_results %}
+                            <template v-if="updaterShowResults">
+                                <sw-container class="wsc-varianten-extended-index__results" columns="repeat(auto-fit, minmax(150px, 1fr))" gap="20px">
+                                    <sw-card class="wsc-varianten-extended-index__stat-card">
+                                        <h3>{{ $tc('wsc-varianten-extended.updater.productCountLabel') }}</h3>
+                                        <p class="wsc-varianten-extended-index__stat-value">{{ updaterResult.productCount }}</p>
+                                    </sw-card>
+                                    <sw-card class="wsc-varianten-extended-index__stat-card">
+                                        <h3>{{ $tc('wsc-varianten-extended.updater.totalVariantsLabel') }}</h3>
+                                        <p class="wsc-varianten-extended-index__stat-value">{{ updaterResult.totalVariants }}</p>
+                                    </sw-card>
+                                    <sw-card class="wsc-varianten-extended-index__stat-card">
+                                        <h3>{{ $tc('wsc-varianten-extended.updater.variantsUpdatedLabel') }}</h3>
+                                        <p class="wsc-varianten-extended-index__stat-value wsc-varianten-extended-index__stat-value--updated">{{ updaterResult.variantsUpdated }}</p>
+                                    </sw-card>
+                                    <sw-card class="wsc-varianten-extended-index__stat-card">
+                                        <h3>{{ $tc('wsc-varianten-extended.updater.nameChangesLabel') }}</h3>
+                                        <p class="wsc-varianten-extended-index__stat-value">{{ updaterResult.nameChanges }}</p>
+                                    </sw-card>
+                                    <sw-card class="wsc-varianten-extended-index__stat-card">
+                                        <h3>{{ $tc('wsc-varianten-extended.updater.numberChangesLabel') }}</h3>
+                                        <p class="wsc-varianten-extended-index__stat-value">{{ updaterResult.numberChanges }}</p>
+                                    </sw-card>
+                                </sw-container>
+
+                                <sw-alert v-if="!updaterResult.active && !updaterResult.dryRun" variant="warning" :title="$tc('wsc-varianten-extended.updater.inactiveWarningTitle')">
+                                    {{ $tc('wsc-varianten-extended.updater.inactiveWarningText') }}
+                                </sw-alert>
+                                <sw-alert v-else-if="updaterResult.dryRun" variant="info" :title="$tc('wsc-varianten-extended.updater.dryRunInfoTitle')">
+                                    {{ $tc('wsc-varianten-extended.updater.dryRunInfoText') }}
+                                </sw-alert>
+                                <sw-alert v-else variant="success" :title="$tc('wsc-varianten-extended.updater.completeTitle')">
+                                    {{ $tc('wsc-varianten-extended.updater.completeText') }}
+                                </sw-alert>
+
+                                <sw-button @click="onUpdaterReset">{{ $tc('wsc-varianten-extended.common.resetButton') }}</sw-button>
+                            </template>
+                        {% endblock %}
+                    </sw-card>
+                {% endblock %}
+
+                {# ============ Karte 3: Varianten-Bilder ============ #}
+                {% block wsc_varianten_extended_index_images_card %}
+                    <sw-card :title="$tc('wsc-varianten-extended.images.cardTitle')" :isLoading="imageIsLoading">
+                        <sw-container columns="1fr" gap="20px">
+
+                            <sw-single-select
+                                :value="imageMode"
+                                :options="modeOptions"
+                                :label="$tc('wsc-varianten-extended.common.modeLabel')"
+                                :disabled="imageIsLoading"
+                                @update:value="onImageModeChange">
+                            </sw-single-select>
+
+                            <sw-entity-multi-select
+                                v-if="imageMode === 'selected'"
+                                :entityCollection="imageProducts"
+                                :criteria="productCriteria"
+                                labelProperty="name"
+                                :label="$tc('wsc-varianten-extended.common.productsLabel')"
+                                :placeholder="$tc('wsc-varianten-extended.common.productsPlaceholder')"
+                                :disabled="imageIsLoading"
+                                @update:entityCollection="onImageProductsChange">
+                            </sw-entity-multi-select>
+
+                            <sw-switch-field
+                                :value="imageIncludeParent"
+                                @update:value="imageIncludeParent = $event"
+                                :label="$tc('wsc-varianten-extended.images.includeParentLabel')"
+                                :helpText="$tc('wsc-varianten-extended.images.includeParentHelp')"
+                                :disabled="imageIsLoading">
+                            </sw-switch-field>
+
+                            <sw-switch-field
+                                :value="imageDryRun"
+                                @update:value="imageDryRun = $event"
+                                :label="$tc('wsc-varianten-extended.common.dryRunLabel')"
+                                :disabled="imageIsLoading">
+                            </sw-switch-field>
+
+                            <sw-alert
+                                v-if="imageShowConfirm"
+                                variant="warning"
+                                :title="$tc('wsc-varianten-extended.common.allConfirmTitle')">
+                                {{ $tc('wsc-varianten-extended.common.allConfirmText') }}
+                                <div class="wsc-varianten-extended-index__confirm-actions">
+                                    <sw-button variant="danger" @click="onImageConfirmAll">
+                                        {{ $tc('wsc-varianten-extended.common.allConfirmButton') }}
+                                    </sw-button>
+                                    <sw-button @click="imageShowConfirm = false">
+                                        {{ $tc('wsc-varianten-extended.common.cancelButton') }}
+                                    </sw-button>
+                                </div>
+                            </sw-alert>
+
+                            <sw-button
+                                v-if="!imageShowConfirm"
+                                variant="primary"
+                                :disabled="imageIsLoading"
+                                @click="onImageExecute">
+                                {{ imageDryRun ? $tc('wsc-varianten-extended.common.previewButton') : $tc('wsc-varianten-extended.images.executeButton') }}
+                            </sw-button>
+
+                        </sw-container>
+
+                        {% block wsc_varianten_extended_index_images_results %}
+                            <template v-if="imageShowResults">
+                                <sw-container class="wsc-varianten-extended-index__results" columns="repeat(auto-fit, minmax(160px, 1fr))" gap="20px">
+                                    <sw-card class="wsc-varianten-extended-index__stat-card">
+                                        <h3>{{ $tc('wsc-varianten-extended.images.variantsWithImagesLabel') }}</h3>
+                                        <p class="wsc-varianten-extended-index__stat-value wsc-varianten-extended-index__stat-value--updated">{{ imageResult.variantsWithImages }}</p>
+                                    </sw-card>
+                                    <sw-card class="wsc-varianten-extended-index__stat-card">
+                                        <h3>{{ $tc('wsc-varianten-extended.images.imagesAssignedLabel') }}</h3>
+                                        <p class="wsc-varianten-extended-index__stat-value">{{ imageResult.imagesAssigned }}</p>
+                                    </sw-card>
+                                    <sw-card class="wsc-varianten-extended-index__stat-card">
+                                        <h3>{{ $tc('wsc-varianten-extended.images.skippedLabel') }}</h3>
+                                        <p class="wsc-varianten-extended-index__stat-value">{{ imageResult.skippedNoImage }}</p>
+                                    </sw-card>
+                                </sw-container>
+
+                                <sw-alert v-if="!imageResult.active && !imageResult.dryRun" variant="warning" :title="$tc('wsc-varianten-extended.images.inactiveWarningTitle')">
+                                    {{ $tc('wsc-varianten-extended.images.inactiveWarningText') }}
+                                </sw-alert>
+                                <sw-alert v-else-if="imageResult.dryRun" variant="info" :title="$tc('wsc-varianten-extended.images.dryRunInfoTitle')">
+                                    {{ $tc('wsc-varianten-extended.images.dryRunInfoText') }}
+                                </sw-alert>
+                                <sw-alert v-else variant="success" :title="$tc('wsc-varianten-extended.images.completeTitle')">
+                                    {{ $tc('wsc-varianten-extended.images.completeText') }}
+                                </sw-alert>
+
+                                <sw-button @click="onImageReset">{{ $tc('wsc-varianten-extended.common.resetButton') }}</sw-button>
+                            </template>
+                        {% endblock %}
+                    </sw-card>
+                {% endblock %}
+
+            </template>
+        {% endblock %}
+    </sw-page>
+{% endblock %}

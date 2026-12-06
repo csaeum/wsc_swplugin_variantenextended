@@ -1,0 +1,31 @@
+.wsc-varianten-extended-index {
+    &__results {
+        margin-top: 20px;
+        margin-bottom: 20px;
+    }
+
+    &__stat-card {
+        text-align: center;
+
+        h3 {
+            margin-bottom: 8px;
+            font-size: 14px;
+            color: #758ca3;
+        }
+    }
+
+    &__stat-value {
+        font-size: 32px;
+        font-weight: bold;
+
+        &--updated {
+            color: #37d046;
+        }
+    }
+
+    &__confirm-actions {
+        margin-top: 12px;
+        display: flex;
+        gap: 12px;
+    }
+}

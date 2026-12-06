@@ -1,0 +1,79 @@
+{
+    "wsc-varianten-extended": {
+        "general": {
+            "mainMenuItemGeneral": "WSC Varianten Extended",
+            "descriptionTextModule": "Synchronise variant positions and update variant names/numbers"
+        },
+        "common": {
+            "modeLabel": "Mode",
+            "modeSelected": "Specific products",
+            "modeAll": "All products with variants",
+            "productsLabel": "Products",
+            "productsPlaceholder": "Select parent products …",
+            "dryRunLabel": "Preview (dry-run)",
+            "previewButton": "Show preview",
+            "cancelButton": "Cancel",
+            "allConfirmTitle": "Process all products?",
+            "allConfirmText": "You are about to process ALL products with variants. Do you want to continue?",
+            "allConfirmButton": "Yes, process all",
+            "resetButton": "Reset",
+            "noSelection": "Please select at least one product."
+        },
+        "sync": {
+            "cardTitle": "Synchronise variant positions",
+            "executeButton": "Synchronise now",
+            "updatedLabel": "Updated",
+            "unchangedLabel": "Unchanged",
+            "skippedLabel": "Skipped",
+            "dryRunInfoTitle": "Preview mode",
+            "dryRunInfoText": "This is a preview. Turn off dry-run mode to apply the changes.",
+            "completeTitle": "Synchronisation completed",
+            "completeText": "The variant positions were synchronised successfully.",
+            "notifications": {
+                "success": "{count} position synchronised | {count} positions synchronised",
+                "previewSuccess": "{count} position would be updated | {count} positions would be updated",
+                "error": "Error during synchronisation"
+            }
+        },
+        "updater": {
+            "cardTitle": "Variant updater (names & numbers)",
+            "executeButton": "Update now",
+            "productCountLabel": "Products",
+            "totalVariantsLabel": "Variants checked",
+            "variantsUpdatedLabel": "Variants changed",
+            "nameChangesLabel": "Names changed",
+            "numberChangesLabel": "Numbers changed",
+            "inactiveWarningTitle": "Function disabled",
+            "inactiveWarningText": "The function is disabled in the plugin configuration (variantUpdaterActive). No changes were saved.",
+            "dryRunInfoTitle": "Preview mode",
+            "dryRunInfoText": "This is a preview. Turn off dry-run mode to apply the changes.",
+            "completeTitle": "Update completed",
+            "completeText": "The variants were updated successfully.",
+            "notifications": {
+                "success": "{count} variant updated | {count} variants updated",
+                "previewSuccess": "{count} variant would be updated | {count} variants would be updated",
+                "error": "Error while updating the variants"
+            }
+        },
+        "images": {
+            "cardTitle": "Variant images",
+            "executeButton": "Assign now",
+            "includeParentLabel": "Append parent product images",
+            "includeParentHelp": "After the property value images, also add the parent product images.",
+            "variantsWithImagesLabel": "Variants with images",
+            "imagesAssignedLabel": "Images assigned",
+            "skippedLabel": "Skipped (no image)",
+            "dryRunInfoTitle": "Preview mode",
+            "dryRunInfoText": "This is a preview. Turn off dry-run mode to actually assign the images.",
+            "inactiveWarningTitle": "Function disabled",
+            "inactiveWarningText": "The function is disabled in the plugin configuration (variantImageActive). No changes were saved.",
+            "completeTitle": "Assignment completed",
+            "completeText": "The variant images were assigned successfully.",
+            "notifications": {
+                "success": "{count} variant given images | {count} variants given images",
+                "previewSuccess": "{count} variant would receive images | {count} variants would receive images",
+                "error": "Error while assigning variant images"
+            }
+        }
+    }
+}

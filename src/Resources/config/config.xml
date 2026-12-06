@@ -1,0 +1,266 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/shopware/shopware/trunk/src/Core/System/SystemConfig/Schema/config.xsd">
+
+    <!-- Karte 1: Varianten im Listing -->
+    <card>
+        <title>Variants in Listing</title>
+        <title lang="en-GB">Variants in Listing</title>
+        <title lang="de-DE">Varianten im Listing</title>
+        <title lang="fr-FR">Variantes dans le listing</title>
+
+        <input-field type="bool">
+            <name>variantenExtendedActive</name>
+            <label>Activate variants in listing</label>
+            <label lang="en-GB">Activate variants in listing</label>
+            <label lang="de-DE">Varianten im Listing aktivieren</label>
+            <label lang="fr-FR">Activer les variantes dans le listing</label>
+            <defaultValue>false</defaultValue>
+            <helpText>Loads variant children for each product in the listing (product.children available in template)</helpText>
+            <helpText lang="en-GB">Loads variant children for each product in the listing (product.children available in template)</helpText>
+            <helpText lang="de-DE">Lädt Varianten-Kinder für jedes Produkt im Listing nach (product.children im Template verfügbar)</helpText>
+            <helpText lang="fr-FR">Charge les variantes enfants pour chaque produit du listing (product.children disponible dans le template)</helpText>
+        </input-field>
+
+        <input-field type="bool">
+            <name>variantenExtendedDebug</name>
+            <label>Debug mode (variants in listing)</label>
+            <label lang="en-GB">Debug mode (variants in listing)</label>
+            <label lang="de-DE">Debug-Modus (Varianten im Listing)</label>
+            <label lang="fr-FR">Mode débogage (variantes dans le listing)</label>
+            <defaultValue>false</defaultValue>
+            <helpText>Writes loaded children and their SKUs to the Shopware log</helpText>
+            <helpText lang="en-GB">Writes loaded children and their SKUs to the Shopware log</helpText>
+            <helpText lang="de-DE">Schreibt geladene Children und deren SKUs ins Shopware-Log</helpText>
+            <helpText lang="fr-FR">Écrit les enfants chargés et leurs SKU dans le journal Shopware</helpText>
+        </input-field>
+    </card>
+
+    <!-- Karte 2: Sync-Verhalten (Variantenposition) -->
+    <card>
+        <title>Sync Behaviour (Variant Position)</title>
+        <title lang="en-GB">Sync Behaviour (Variant Position)</title>
+        <title lang="de-DE">Sync-Verhalten (Variantenposition)</title>
+        <title lang="fr-FR">Comportement de synchronisation (position des variantes)</title>
+
+        <input-field type="bool">
+            <name>scheduledTaskEnabled</name>
+            <label>Enable automatic background synchronisation</label>
+            <label lang="en-GB">Enable automatic background synchronisation</label>
+            <label lang="de-DE">Automatische Hintergrundsynchronisation aktivieren</label>
+            <label lang="fr-FR">Activer la synchronisation automatique en arrière-plan</label>
+            <defaultValue>false</defaultValue>
+            <helpText>Automatically sync variant positions in the background via scheduled task. Note: After the first installation, the task may appear as "Scheduled" under Scheduled Tasks. It will not execute until this switch is enabled. Saving this configuration sets the correct status automatically.</helpText>
+            <helpText lang="en-GB">Automatically sync variant positions in the background via scheduled task. Note: After the first installation, the task may appear as "Scheduled" under Scheduled Tasks. It will not execute until this switch is enabled. Saving this configuration sets the correct status automatically.</helpText>
+            <helpText lang="de-DE">Variantenpositionen automatisch per Scheduled Task im Hintergrund synchronisieren. Hinweis: Nach der Erstinstallation kann der Task unter „Geplante Aufgaben" als „Geplant" erscheinen. Er wird erst ausgeführt, wenn dieser Schalter aktiviert ist. Das Speichern dieser Konfiguration setzt den korrekten Status automatisch.</helpText>
+            <helpText lang="fr-FR">Synchroniser automatiquement les positions des variantes en arrière-plan via une tâche planifiée. Remarque : après la première installation, la tâche peut apparaître comme « Planifiée » dans les tâches planifiées. Elle ne sera pas exécutée tant que ce commutateur n'est pas activé. L'enregistrement de cette configuration définit automatiquement le statut correct.</helpText>
+        </input-field>
+
+        <input-field type="int">
+            <name>scheduledTaskInterval</name>
+            <label>Interval in seconds</label>
+            <label lang="en-GB">Interval in seconds</label>
+            <label lang="de-DE">Intervall in Sekunden</label>
+            <label lang="fr-FR">Intervalle en secondes</label>
+            <defaultValue>3600</defaultValue>
+            <helpText>How often to run the sync (3600 = 1 hour, 86400 = 1 day)</helpText>
+            <helpText lang="en-GB">How often to run the sync (3600 = 1 hour, 86400 = 1 day)</helpText>
+            <helpText lang="de-DE">Wie oft die Synchronisation ausgeführt wird (3600 = 1 Stunde, 86400 = 1 Tag)</helpText>
+            <helpText lang="fr-FR">Fréquence d'exécution de la synchronisation (3600 = 1 heure, 86400 = 1 jour)</helpText>
+        </input-field>
+
+        <input-field type="bool">
+            <name>syncVariantPositionsDebug</name>
+            <label>Debug mode (variant position sync)</label>
+            <label lang="en-GB">Debug mode (variant position sync)</label>
+            <label lang="de-DE">Debug-Modus (Variantenposition-Sync)</label>
+            <label lang="fr-FR">Mode débogage (synchronisation des positions)</label>
+            <defaultValue>false</defaultValue>
+            <helpText>Writes affected products, old and new position values and execution time to the Shopware log</helpText>
+            <helpText lang="en-GB">Writes affected products, old and new position values and execution time to the Shopware log</helpText>
+            <helpText lang="de-DE">Schreibt betroffene Produkte, alte und neue Positionswerte sowie Laufzeit ins Shopware-Log</helpText>
+            <helpText lang="fr-FR">Écrit les produits concernés, les anciennes et nouvelles valeurs de position ainsi que le temps d'exécution dans le journal</helpText>
+        </input-field>
+
+        <input-field type="int">
+            <name>batchSize</name>
+            <label>Batch size</label>
+            <label lang="en-GB">Batch size</label>
+            <label lang="de-DE">Batch-Größe</label>
+            <label lang="fr-FR">Taille du lot</label>
+            <defaultValue>500</defaultValue>
+            <helpText>Number of records to process per batch</helpText>
+            <helpText lang="en-GB">Number of records to process per batch</helpText>
+            <helpText lang="de-DE">Anzahl der Datensätze pro Batch beim Sync</helpText>
+            <helpText lang="fr-FR">Nombre d'enregistrements à traiter par lot</helpText>
+        </input-field>
+    </card>
+
+    <!-- Karte 3: Varianten-Updater (Namen & Nummern) -->
+    <card>
+        <title>Variant Updater (Names &amp; Numbers)</title>
+        <title lang="en-GB">Variant Updater (Names &amp; Numbers)</title>
+        <title lang="de-DE">Varianten-Updater (Namen &amp; Nummern)</title>
+        <title lang="fr-FR">Mise à jour des variantes (noms et numéros)</title>
+
+        <input-field type="bool">
+            <name>variantUpdaterActive</name>
+            <label>Activate variant updater</label>
+            <label lang="en-GB">Activate variant updater</label>
+            <label lang="de-DE">Varianten-Updater aktivieren</label>
+            <label lang="fr-FR">Activer la mise à jour des variantes</label>
+            <defaultValue>false</defaultValue>
+            <helpText>Guard for the variant updater. While disabled, neither the CLI command nor the admin module writes any changes (dry-run/preview still works).</helpText>
+            <helpText lang="en-GB">Guard for the variant updater. While disabled, neither the CLI command nor the admin module writes any changes (dry-run/preview still works).</helpText>
+            <helpText lang="de-DE">Guard für den Varianten-Updater. Solange deaktiviert, schreiben weder CLI-Befehl noch Admin-Modul Änderungen (Dry-Run/Vorschau funktioniert trotzdem).</helpText>
+            <helpText lang="fr-FR">Verrou pour la mise à jour des variantes. Tant qu'elle est désactivée, ni la commande CLI ni le module admin n'écrivent de modifications (l'aperçu/simulation fonctionne quand même).</helpText>
+        </input-field>
+
+        <input-field type="bool">
+            <name>variantUpdaterDebug</name>
+            <label>Debug mode (variant updater)</label>
+            <label lang="en-GB">Debug mode (variant updater)</label>
+            <label lang="de-DE">Debug-Modus (Varianten-Updater)</label>
+            <label lang="fr-FR">Mode débogage (mise à jour des variantes)</label>
+            <defaultValue>false</defaultValue>
+            <helpText>Writes changed/detected variant names and numbers to the Shopware log</helpText>
+            <helpText lang="en-GB">Writes changed/detected variant names and numbers to the Shopware log</helpText>
+            <helpText lang="de-DE">Schreibt geänderte/erkannte Variantennamen und -nummern ins Shopware-Log</helpText>
+            <helpText lang="fr-FR">Écrit les noms et numéros de variantes modifiés/détectés dans le journal Shopware</helpText>
+        </input-field>
+
+        <input-field type="text">
+            <name>variantUpdaterNameTemplate</name>
+            <label>Twig template for variant names</label>
+            <label lang="en-GB">Twig template for variant names</label>
+            <label lang="de-DE">Twig-Template für Variantennamen</label>
+            <label lang="fr-FR">Modèle Twig pour les noms de variantes</label>
+            <defaultValue>{{ parentProduct.name }} {{ options|map(o => o.name)|join(' ') }}</defaultValue>
+            <helpText>Available variables: parentProduct (.name, .productNumber), options (array with .name, .group.name)</helpText>
+            <helpText lang="en-GB">Available variables: parentProduct (.name, .productNumber), options (array with .name, .group.name)</helpText>
+            <helpText lang="de-DE">Verfügbare Variablen: parentProduct (.name, .productNumber), options (Array mit .name, .group.name)</helpText>
+            <helpText lang="fr-FR">Variables disponibles : parentProduct (.name, .productNumber), options (tableau avec .name, .group.name)</helpText>
+        </input-field>
+
+        <input-field type="text">
+            <name>variantUpdaterNumberTemplate</name>
+            <label>Twig template for product numbers</label>
+            <label lang="en-GB">Twig template for product numbers</label>
+            <label lang="de-DE">Twig-Template für Artikelnummern</label>
+            <label lang="fr-FR">Modèle Twig pour les numéros d'article</label>
+            <defaultValue>{{ parentProduct.productNumber }}-{{ options|map(o => o.name|wsc_slugify)|join('-') }}</defaultValue>
+            <helpText>Available variables: parentProduct, options. The wsc_slugify filter produces ASCII-safe slugs (ä→ae, ß→ss, lowercase, hyphens). Example: {{ parentProduct.productNumber }}-{{ options|map(o => o.name|wsc_slugify)|join('-') }}</helpText>
+            <helpText lang="en-GB">Available variables: parentProduct, options. The wsc_slugify filter produces ASCII-safe slugs (ä→ae, ß→ss, lowercase, hyphens). Example: {{ parentProduct.productNumber }}-{{ options|map(o => o.name|wsc_slugify)|join('-') }}</helpText>
+            <helpText lang="de-DE">Verfügbare Variablen: parentProduct, options. Der Filter wsc_slugify erzeugt ASCII-sichere Slugs (ä→ae, ß→ss, Kleinschreibung, Bindestriche). Beispiel: {{ parentProduct.productNumber }}-{{ options|map(o => o.name|wsc_slugify)|join('-') }}</helpText>
+            <helpText lang="fr-FR">Variables disponibles : parentProduct, options. Le filtre wsc_slugify génère des slugs ASCII (ä→ae, ß→ss, minuscules, tirets). Exemple : {{ parentProduct.productNumber }}-{{ options|map(o => o.name|wsc_slugify)|join('-') }}</helpText>
+        </input-field>
+
+        <input-field type="bool">
+            <name>variantUpdaterNameOnly</name>
+            <label>Update names only</label>
+            <label lang="en-GB">Update names only</label>
+            <label lang="de-DE">Nur Namen aktualisieren</label>
+            <label lang="fr-FR">Mettre à jour uniquement les noms</label>
+            <defaultValue>false</defaultValue>
+            <helpText>Default for new runs: only update the variant name, never the product number</helpText>
+            <helpText lang="en-GB">Default for new runs: only update the variant name, never the product number</helpText>
+            <helpText lang="de-DE">Standard für neue Läufe: nur den Variantennamen aktualisieren, nie die Artikelnummer</helpText>
+            <helpText lang="fr-FR">Par défaut pour les nouveaux traitements : mettre à jour uniquement le nom, jamais le numéro d'article</helpText>
+        </input-field>
+
+        <input-field type="bool">
+            <name>variantUpdaterNumberOnly</name>
+            <label>Update numbers only</label>
+            <label lang="en-GB">Update numbers only</label>
+            <label lang="de-DE">Nur Nummern aktualisieren</label>
+            <label lang="fr-FR">Mettre à jour uniquement les numéros</label>
+            <defaultValue>false</defaultValue>
+            <helpText>Default for new runs: only update the product number, never the variant name</helpText>
+            <helpText lang="en-GB">Default for new runs: only update the product number, never the variant name</helpText>
+            <helpText lang="de-DE">Standard für neue Läufe: nur die Artikelnummer aktualisieren, nie den Variantennamen</helpText>
+            <helpText lang="fr-FR">Par défaut pour les nouveaux traitements : mettre à jour uniquement le numéro d'article, jamais le nom</helpText>
+        </input-field>
+    </card>
+
+    <!-- Karte 4: Varianten-Bilder (aus Eigenschaftswert-Medien) -->
+    <card>
+        <title>Variant Images (from property value media)</title>
+        <title lang="en-GB">Variant Images (from property value media)</title>
+        <title lang="de-DE">Varianten-Bilder (aus Eigenschaftswert-Medien)</title>
+        <title lang="fr-FR">Images de variantes (médias des valeurs de propriété)</title>
+
+        <input-field type="bool">
+            <name>variantImageActive</name>
+            <label>Activate variant images</label>
+            <label lang="en-GB">Activate variant images</label>
+            <label lang="de-DE">Varianten-Bilder aktivieren</label>
+            <label lang="fr-FR">Activer les images de variantes</label>
+            <defaultValue>false</defaultValue>
+            <helpText>Guard: while disabled, neither the CLI command nor the admin module writes any changes (dry-run/preview still works).</helpText>
+            <helpText lang="en-GB">Guard: while disabled, neither the CLI command nor the admin module writes any changes (dry-run/preview still works).</helpText>
+            <helpText lang="de-DE">Guard: Solange deaktiviert, schreiben weder CLI-Befehl noch Admin-Modul Änderungen (Dry-Run/Vorschau funktioniert trotzdem).</helpText>
+            <helpText lang="fr-FR">Verrou : tant qu'elle est désactivée, ni la commande CLI ni le module admin n'écrivent de modifications (l'aperçu fonctionne quand même).</helpText>
+        </input-field>
+
+        <input-field type="bool">
+            <name>variantImageDebug</name>
+            <label>Debug mode (variant images)</label>
+            <label lang="en-GB">Debug mode (variant images)</label>
+            <label lang="de-DE">Debug-Modus (Varianten-Bilder)</label>
+            <label lang="fr-FR">Mode débogage (images de variantes)</label>
+            <defaultValue>false</defaultValue>
+            <helpText>Writes assigned media per variant to the Shopware log</helpText>
+            <helpText lang="en-GB">Writes assigned media per variant to the Shopware log</helpText>
+            <helpText lang="de-DE">Schreibt zugewiesene Medien je Variante ins Shopware-Log</helpText>
+            <helpText lang="fr-FR">Écrit les médias attribués par variante dans le journal Shopware</helpText>
+        </input-field>
+
+        <input-field type="bool">
+            <name>variantImageIncludeParent</name>
+            <label>Append parent product images by default</label>
+            <label lang="en-GB">Append parent product images by default</label>
+            <label lang="de-DE">Vaterartikel-Bilder standardmäßig anhängen</label>
+            <label lang="fr-FR">Ajouter par défaut les images du produit parent</label>
+            <defaultValue>false</defaultValue>
+            <helpText>Default for the admin switch: after the property value images, also append the parent product images</helpText>
+            <helpText lang="en-GB">Default for the admin switch: after the property value images, also append the parent product images</helpText>
+            <helpText lang="de-DE">Standard für den Admin-Schalter: nach den Eigenschaftsbildern auch die Bilder des Vaterartikels anhängen</helpText>
+            <helpText lang="fr-FR">Valeur par défaut du commutateur admin : après les images des valeurs de propriété, ajouter aussi les images du produit parent</helpText>
+        </input-field>
+    </card>
+
+    <!-- Karte 5: Varianten auf der Produktdetailseite -->
+    <card>
+        <title>Variants on Product Detail Page</title>
+        <title lang="en-GB">Variants on Product Detail Page</title>
+        <title lang="de-DE">Varianten auf der Produktdetailseite</title>
+        <title lang="fr-FR">Variantes sur la page de détail du produit</title>
+
+        <input-field type="bool">
+            <name>variantenDetailActive</name>
+            <label>Activate variants on product detail page</label>
+            <label lang="en-GB">Activate variants on product detail page</label>
+            <label lang="de-DE">Varianten auf der Produktdetailseite aktivieren</label>
+            <label lang="fr-FR">Activer les variantes sur la page de détail du produit</label>
+            <defaultValue>false</defaultValue>
+            <helpText>Loads the sibling variants of the current product on the detail page (page.product.children available in the template, each as a full sales channel entity)</helpText>
+            <helpText lang="en-GB">Loads the sibling variants of the current product on the detail page (page.product.children available in the template, each as a full sales channel entity)</helpText>
+            <helpText lang="de-DE">Lädt auf der Detailseite die Geschwister-Varianten des aktuellen Produkts nach (page.product.children im Template verfügbar, jede als vollständige SalesChannel-Entity)</helpText>
+            <helpText lang="fr-FR">Charge sur la page de détail les variantes sœurs du produit actuel (page.product.children disponible dans le template, chacune en tant qu'entité de canal de vente complète)</helpText>
+        </input-field>
+
+        <input-field type="bool">
+            <name>variantenDetailDebug</name>
+            <label>Debug mode (variants on detail page)</label>
+            <label lang="en-GB">Debug mode (variants on detail page)</label>
+            <label lang="de-DE">Debug-Modus (Varianten auf der Detailseite)</label>
+            <label lang="fr-FR">Mode débogage (variantes sur la page de détail)</label>
+            <defaultValue>false</defaultValue>
+            <helpText>Writes the loaded variants and their SKUs to the Shopware log</helpText>
+            <helpText lang="en-GB">Writes the loaded variants and their SKUs to the Shopware log</helpText>
+            <helpText lang="de-DE">Schreibt die geladenen Varianten und deren SKUs ins Shopware-Log</helpText>
+            <helpText lang="fr-FR">Écrit les variantes chargées et leurs SKU dans le journal Shopware</helpText>
+        </input-field>
+    </card>
+
+</config>

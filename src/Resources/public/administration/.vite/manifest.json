@@ -1,0 +1,11 @@
+{
+  "main.js": {
+    "file": "assets/w-s-c-s-w-plugin-varianten-extended-AMba67Ov.js",
+    "name": "w-s-c-s-w-plugin-varianten-extended",
+    "src": "main.js",
+    "isEntry": true,
+    "css": [
+      "assets/w-s-c-s-w-plugin-varianten-extended-BrP4qYFs.css"
+    ]
+  }
+}

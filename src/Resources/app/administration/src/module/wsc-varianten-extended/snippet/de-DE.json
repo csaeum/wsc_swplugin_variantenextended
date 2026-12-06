@@ -1,0 +1,79 @@
+{
+    "wsc-varianten-extended": {
+        "general": {
+            "mainMenuItemGeneral": "WSC Varianten Extended",
+            "descriptionTextModule": "Variantenposition synchronisieren und Variantennamen/-nummern aktualisieren"
+        },
+        "common": {
+            "modeLabel": "Modus",
+            "modeSelected": "Bestimmte Produkte",
+            "modeAll": "Alle Produkte mit Varianten",
+            "productsLabel": "Produkte",
+            "productsPlaceholder": "Vaterartikel auswählen …",
+            "dryRunLabel": "Vorschau (Dry-Run)",
+            "previewButton": "Vorschau anzeigen",
+            "cancelButton": "Abbrechen",
+            "allConfirmTitle": "Alle Produkte verarbeiten?",
+            "allConfirmText": "Du bist dabei, ALLE Produkte mit Varianten zu verarbeiten. Möchtest du fortfahren?",
+            "allConfirmButton": "Ja, alle verarbeiten",
+            "resetButton": "Zurücksetzen",
+            "noSelection": "Bitte mindestens ein Produkt auswählen."
+        },
+        "sync": {
+            "cardTitle": "Variantenposition synchronisieren",
+            "executeButton": "Jetzt synchronisieren",
+            "updatedLabel": "Aktualisiert",
+            "unchangedLabel": "Unverändert",
+            "skippedLabel": "Übersprungen",
+            "dryRunInfoTitle": "Vorschau-Modus",
+            "dryRunInfoText": "Dies ist eine Vorschau. Schalte den Dry-Run Modus aus, um die Änderungen anzuwenden.",
+            "completeTitle": "Synchronisation abgeschlossen",
+            "completeText": "Die Variantenpositionen wurden erfolgreich synchronisiert.",
+            "notifications": {
+                "success": "{count} Position(en) synchronisiert | {count} Position(en) synchronisiert",
+                "previewSuccess": "{count} Position(en) würden aktualisiert | {count} Position(en) würden aktualisiert",
+                "error": "Fehler bei der Synchronisation"
+            }
+        },
+        "updater": {
+            "cardTitle": "Varianten-Updater (Namen & Nummern)",
+            "executeButton": "Jetzt aktualisieren",
+            "productCountLabel": "Produkte",
+            "totalVariantsLabel": "Geprüfte Varianten",
+            "variantsUpdatedLabel": "Geänderte Varianten",
+            "nameChangesLabel": "Namen geändert",
+            "numberChangesLabel": "Nummern geändert",
+            "inactiveWarningTitle": "Funktion deaktiviert",
+            "inactiveWarningText": "Die Funktion ist in der Plugin-Konfiguration deaktiviert (variantUpdaterActive). Es wurden keine Änderungen gespeichert.",
+            "dryRunInfoTitle": "Vorschau-Modus",
+            "dryRunInfoText": "Dies ist eine Vorschau. Schalte den Dry-Run Modus aus, um die Änderungen anzuwenden.",
+            "completeTitle": "Aktualisierung abgeschlossen",
+            "completeText": "Die Varianten wurden erfolgreich aktualisiert.",
+            "notifications": {
+                "success": "{count} Variante aktualisiert | {count} Varianten aktualisiert",
+                "previewSuccess": "{count} Variante würde aktualisiert | {count} Varianten würden aktualisiert",
+                "error": "Fehler beim Aktualisieren der Varianten"
+            }
+        },
+        "images": {
+            "cardTitle": "Varianten-Bilder",
+            "executeButton": "Jetzt zuweisen",
+            "includeParentLabel": "Vaterartikel-Bilder anhängen",
+            "includeParentHelp": "Nach den Eigenschaftsbildern auch die Bilder des Vaterartikels hinzufügen.",
+            "variantsWithImagesLabel": "Varianten mit Bildern",
+            "imagesAssignedLabel": "Zugewiesene Bilder",
+            "skippedLabel": "Übersprungen (kein Bild)",
+            "dryRunInfoTitle": "Vorschau-Modus",
+            "dryRunInfoText": "Dies ist eine Vorschau. Schalte den Dry-Run Modus aus, um die Bilder tatsächlich zuzuweisen.",
+            "inactiveWarningTitle": "Funktion deaktiviert",
+            "inactiveWarningText": "Die Funktion ist in der Plugin-Konfiguration deaktiviert (variantImageActive). Es wurden keine Änderungen gespeichert.",
+            "completeTitle": "Zuweisung abgeschlossen",
+            "completeText": "Die Variantenbilder wurden erfolgreich zugewiesen.",
+            "notifications": {
+                "success": "{count} Variante mit Bildern versehen | {count} Varianten mit Bildern versehen",
+                "previewSuccess": "{count} Variante würde Bilder erhalten | {count} Varianten würden Bilder erhalten",
+                "error": "Fehler beim Zuweisen der Variantenbilder"
+            }
+        }
+    }
+}

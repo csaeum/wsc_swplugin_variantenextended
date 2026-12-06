@@ -1,0 +1,117 @@
+<?xml version="1.0" ?>
+<container xmlns="http://symfony.com/schema/dic/services"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xsi:schemaLocation="http://symfony.com/schema/dic/services http://symfony.com/schema/dic/services/services-1.0.xsd">
+
+    <services>
+
+        <!-- Service Layer -->
+        <service id="WSC\SWPlugin\VariantenExtended\Service\VariantPositionSyncService">
+            <argument type="service" id="product_configurator_setting.repository"/>
+            <argument type="service" id="Doctrine\DBAL\Connection"/>
+            <argument type="service" id="Shopware\Core\System\SystemConfig\SystemConfigService"/>
+            <argument type="service" id="logger"/>
+        </service>
+
+        <service id="WSC\SWPlugin\VariantenExtended\Service\VariantUpdateTemplateRenderer">
+            <argument type="service" id="twig"/>
+            <argument type="service" id="Shopware\Core\System\SystemConfig\SystemConfigService"/>
+        </service>
+
+        <!-- Twig Extension -->
+        <service id="WSC\SWPlugin\VariantenExtended\Twig\VariantSlugifyExtension">
+            <tag name="twig.extension"/>
+        </service>
+
+        <service id="WSC\SWPlugin\VariantenExtended\Service\VariantUpdateService">
+            <argument type="service" id="product.repository"/>
+            <argument type="service" id="logger"/>
+            <argument type="service" id="WSC\SWPlugin\VariantenExtended\Service\VariantUpdateTemplateRenderer"/>
+            <argument type="service" id="Shopware\Core\System\SystemConfig\SystemConfigService"/>
+        </service>
+
+        <service id="WSC\SWPlugin\VariantenExtended\Service\VariantImageService">
+            <argument type="service" id="product.repository"/>
+            <argument type="service" id="product_media.repository"/>
+            <argument type="service" id="Shopware\Core\System\SystemConfig\SystemConfigService"/>
+            <argument type="service" id="logger"/>
+        </service>
+
+        <!-- Command Layer -->
+        <service id="WSC\SWPlugin\VariantenExtended\Command\SyncVariantPositionsCommand">
+            <argument type="service" id="WSC\SWPlugin\VariantenExtended\Service\VariantPositionSyncService"/>
+            <tag name="console.command"/>
+        </service>
+
+        <service id="WSC\SWPlugin\VariantenExtended\Command\UpdateVariantNamesCommand">
+            <argument type="service" id="WSC\SWPlugin\VariantenExtended\Service\VariantUpdateService"/>
+            <tag name="console.command"/>
+        </service>
+
+        <service id="WSC\SWPlugin\VariantenExtended\Command\AssignVariantImagesCommand">
+            <argument type="service" id="WSC\SWPlugin\VariantenExtended\Service\VariantImageService"/>
+            <tag name="console.command"/>
+        </service>
+
+        <!-- Controller Layer -->
+        <service id="WSC\SWPlugin\VariantenExtended\Controller\Admin\VariantPositionSyncController" public="true">
+            <argument type="service" id="WSC\SWPlugin\VariantenExtended\Service\VariantPositionSyncService"/>
+            <call method="setContainer">
+                <argument type="service" id="service_container"/>
+            </call>
+        </service>
+
+        <service id="WSC\SWPlugin\VariantenExtended\Controller\Admin\VariantUpdateController" public="true">
+            <argument type="service" id="WSC\SWPlugin\VariantenExtended\Service\VariantUpdateService"/>
+            <argument type="service" id="Shopware\Core\System\SystemConfig\SystemConfigService"/>
+            <call method="setContainer">
+                <argument type="service" id="service_container"/>
+            </call>
+        </service>
+
+        <service id="WSC\SWPlugin\VariantenExtended\Controller\Admin\VariantImageController" public="true">
+            <argument type="service" id="WSC\SWPlugin\VariantenExtended\Service\VariantImageService"/>
+            <argument type="service" id="Shopware\Core\System\SystemConfig\SystemConfigService"/>
+            <call method="setContainer">
+                <argument type="service" id="service_container"/>
+            </call>
+        </service>
+
+        <!-- Scheduled Task Layer -->
+        <service id="WSC\SWPlugin\VariantenExtended\ScheduledTask\SyncVariantPositionsTask">
+            <tag name="shopware.scheduled.task"/>
+        </service>
+
+        <service id="WSC\SWPlugin\VariantenExtended\ScheduledTask\SyncVariantPositionsTaskHandler">
+            <argument type="service" id="scheduled_task.repository"/>
+            <argument type="service" id="logger"/>
+            <argument type="service" id="WSC\SWPlugin\VariantenExtended\Service\VariantPositionSyncService"/>
+            <argument type="service" id="Shopware\Core\System\SystemConfig\SystemConfigService"/>
+            <tag name="messenger.message_handler"/>
+        </service>
+
+        <!-- Event Subscribers -->
+        <service id="WSC\SWPlugin\VariantenExtended\Subscriber\SystemConfigSubscriber">
+            <argument type="service" id="Doctrine\DBAL\Connection"/>
+            <tag name="kernel.event_subscriber"/>
+        </service>
+
+        <service id="WSC\SWPlugin\VariantenExtended\Subscriber\VariantenListingSubscriber">
+            <argument type="service" id="product.repository"/>
+            <argument type="service" id="category.repository"/>
+            <argument type="service" id="sales_channel.product.repository"/>
+            <argument type="service" id="Shopware\Core\System\SystemConfig\SystemConfigService"/>
+            <argument type="service" id="logger"/>
+            <tag name="kernel.event_subscriber"/>
+        </service>
+
+        <service id="WSC\SWPlugin\VariantenExtended\Subscriber\VariantenDetailSubscriber">
+            <argument type="service" id="sales_channel.product.repository"/>
+            <argument type="service" id="Shopware\Core\System\SystemConfig\SystemConfigService"/>
+            <argument type="service" id="logger"/>
+            <tag name="kernel.event_subscriber"/>
+        </service>
+
+    </services>
+
+</container>

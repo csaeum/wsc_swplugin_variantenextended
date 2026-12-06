@@ -1,0 +1,63 @@
+<?php
+
+declare(strict_types=1);
+
+namespace WSC\SWPlugin\VariantenExtended\Service\ValueObject;
+
+use Shopware\Core\System\SystemConfig\SystemConfigService;
+
+/**
+ * Optionen für die Zuweisung von Varianten-Bildern.
+ *
+ * dryRun              – simuliert den Lauf ohne Schreibzugriff
+ * includeParentImages – nach den Eigenschaftsbildern auch die Bilder des Vaterartikels anhängen
+ * productIds          – optionale Einschränkung auf bestimmte Vaterartikel (leer = alle)
+ */
+class VariantImageOptions
+{
+    private const CONFIG_PREFIX = 'WSCSWPluginVariantenExtended.config.';
+
+    /**
+     * @param array<string> $productIds
+     */
+    public function __construct(
+        public readonly bool $dryRun = false,
+        public readonly bool $includeParentImages = false,
+        public readonly array $productIds = []
+    ) {
+    }
+
+    /**
+     * Erzeugt die Optionen aus CLI-/Array-Eingaben.
+     *
+     * @param array<string, mixed> $options
+     */
+    public static function fromArray(array $options): self
+    {
+        return new self(
+            dryRun: (bool) ($options['dry-run'] ?? false),
+            includeParentImages: (bool) ($options['include-parent-images'] ?? false)
+        );
+    }
+
+    /**
+     * Erzeugt die Optionen aus Request-Daten mit Fallback auf die Plugin-Konfiguration.
+     *
+     * @param array<string, mixed> $requestData
+     * @param array<string>        $productIds
+     */
+    public static function fromRequestWithDefaults(
+        array $requestData,
+        array $productIds,
+        ?SystemConfigService $systemConfig = null
+    ): self {
+        return new self(
+            dryRun: (bool) ($requestData['dryRun'] ?? $requestData['dry-run'] ?? false),
+            includeParentImages: $requestData['includeParentImages']
+                ?? $requestData['include-parent-images']
+                ?? $systemConfig?->getBool(self::CONFIG_PREFIX . 'variantImageIncludeParent')
+                ?? false,
+            productIds: $productIds
+        );
+    }
+}

@@ -1,0 +1,79 @@
+{
+    "wsc-varianten-extended": {
+        "general": {
+            "mainMenuItemGeneral": "WSC Varianten Extended",
+            "descriptionTextModule": "Synchroniser les positions des variantes et mettre à jour les noms/numéros"
+        },
+        "common": {
+            "modeLabel": "Mode",
+            "modeSelected": "Produits spécifiques",
+            "modeAll": "Tous les produits avec variantes",
+            "productsLabel": "Produits",
+            "productsPlaceholder": "Sélectionner des produits parents …",
+            "dryRunLabel": "Aperçu (simulation)",
+            "previewButton": "Afficher l'aperçu",
+            "cancelButton": "Annuler",
+            "allConfirmTitle": "Traiter tous les produits ?",
+            "allConfirmText": "Vous êtes sur le point de traiter TOUS les produits avec variantes. Voulez-vous continuer ?",
+            "allConfirmButton": "Oui, tout traiter",
+            "resetButton": "Réinitialiser",
+            "noSelection": "Veuillez sélectionner au moins un produit."
+        },
+        "sync": {
+            "cardTitle": "Synchroniser les positions des variantes",
+            "executeButton": "Synchroniser maintenant",
+            "updatedLabel": "Mis à jour",
+            "unchangedLabel": "Inchangé",
+            "skippedLabel": "Ignoré",
+            "dryRunInfoTitle": "Mode aperçu",
+            "dryRunInfoText": "Ceci est un aperçu. Désactivez le mode simulation pour appliquer les modifications.",
+            "completeTitle": "Synchronisation terminée",
+            "completeText": "Les positions des variantes ont été synchronisées avec succès.",
+            "notifications": {
+                "success": "{count} position synchronisée | {count} positions synchronisées",
+                "previewSuccess": "{count} position serait mise à jour | {count} positions seraient mises à jour",
+                "error": "Erreur lors de la synchronisation"
+            }
+        },
+        "updater": {
+            "cardTitle": "Mise à jour des variantes (noms et numéros)",
+            "executeButton": "Mettre à jour maintenant",
+            "productCountLabel": "Produits",
+            "totalVariantsLabel": "Variantes vérifiées",
+            "variantsUpdatedLabel": "Variantes modifiées",
+            "nameChangesLabel": "Noms modifiés",
+            "numberChangesLabel": "Numéros modifiés",
+            "inactiveWarningTitle": "Fonction désactivée",
+            "inactiveWarningText": "La fonction est désactivée dans la configuration du plugin (variantUpdaterActive). Aucune modification n'a été enregistrée.",
+            "dryRunInfoTitle": "Mode aperçu",
+            "dryRunInfoText": "Ceci est un aperçu. Désactivez le mode simulation pour appliquer les modifications.",
+            "completeTitle": "Mise à jour terminée",
+            "completeText": "Les variantes ont été mises à jour avec succès.",
+            "notifications": {
+                "success": "{count} variante mise à jour | {count} variantes mises à jour",
+                "previewSuccess": "{count} variante serait mise à jour | {count} variantes seraient mises à jour",
+                "error": "Erreur lors de la mise à jour des variantes"
+            }
+        },
+        "images": {
+            "cardTitle": "Images de variantes",
+            "executeButton": "Attribuer maintenant",
+            "includeParentLabel": "Ajouter les images du produit parent",
+            "includeParentHelp": "Après les images des valeurs de propriété, ajouter aussi les images du produit parent.",
+            "variantsWithImagesLabel": "Variantes avec images",
+            "imagesAssignedLabel": "Images attribuées",
+            "skippedLabel": "Ignorées (sans image)",
+            "dryRunInfoTitle": "Mode aperçu",
+            "dryRunInfoText": "Ceci est un aperçu. Désactivez le mode simulation pour attribuer réellement les images.",
+            "inactiveWarningTitle": "Fonction désactivée",
+            "inactiveWarningText": "La fonction est désactivée dans la configuration du plugin (variantImageActive). Aucune modification n'a été enregistrée.",
+            "completeTitle": "Attribution terminée",
+            "completeText": "Les images des variantes ont été attribuées avec succès.",
+            "notifications": {
+                "success": "{count} variante dotée d'images | {count} variantes dotées d'images",
+                "previewSuccess": "{count} variante recevrait des images | {count} variantes recevraient des images",
+                "error": "Erreur lors de l'attribution des images de variantes"
+            }
+        }
+    }
+}

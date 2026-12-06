@@ -1,0 +1,43 @@
+{#
+    Beispiel-Override: Varianten-Artikelnummern im Kategorie-Listing.
+
+    Voraussetzung: Plugin-Konfiguration Karte 1 (`variantenExtendedActive`) ist aktiv.
+    Der VariantenListingSubscriber befuellt dann `product.children` mit den
+    vollstaendig geladenen Varianten des Vaterartikels.
+
+    Ablage im Theme (oder eigenen Plugin):
+        <theme>/src/Resources/views/storefront/component/product/card/box-standard.html.twig
+
+    Hinweis: Laeuft in der Kategorie stattdessen das kategoriebasierte
+    Variantenlisting (Custom Field `variantenlisting`), ersetzt das Plugin die
+    Vaterartikel durch die Varianten. `product.children` ist dann leer, die
+    Artikelnummer steht direkt an `product.productNumber`.
+#}
+{% sw_extends '@Storefront/storefront/component/product/card/box-standard.html.twig' %}
+
+{# Variante A - kommaseparierte SKUs als data-sku am Wrapper (z. B. Trusted Shops) #}
+{% block component_product_box %}
+    {% if product.children is defined and product.children is not empty %}
+        {% set wscVariantSkus = product.children|map(v => v.productNumber)|join(',') %}
+    {% endif %}
+    <div{% if wscVariantSkus is defined %} data-sku="{{ wscVariantSkus }}"{% endif %}>
+        {{ parent() }}
+    </div>
+{% endblock %}
+
+{#
+    Variante B - sichtbare Liste.
+    WICHTIG: nicht in component_product_box_name rendern - Shopwares
+    _product-box.scss beschneidet .product-name per -webkit-line-clamp: 2.
+#}
+{% block component_product_box_description %}
+    {{ parent() }}
+
+    {% if product.children is defined and product.children is not empty %}
+        <ul class="wsc-variant-skus list-unstyled small text-muted mt-1">
+            {% for child in product.children|sort((a, b) => a.productNumber <=> b.productNumber) %}
+                <li class="wsc-variant-sku">{{ child.productNumber }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+{% endblock %}

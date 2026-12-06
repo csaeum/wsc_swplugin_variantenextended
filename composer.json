@@ -1,0 +1,28 @@
+{
+    "name": "wsc/wsc-sw-plugin-varianten-extended",
+    "description": "Extends Shopware 6 product listings with variant children and syncs variant positions",
+    "type": "shopware-platform-plugin",
+    "version": "1.7.0",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+        {
+            "name": "Christian",
+            "homepage": "https://web-seo-consulting.eu"
+        }
+    ],
+    "require": {
+        "shopware/core": "~6.6.0 || ~6.7.0"
+    },
+    "extra": {
+        "shopware-plugin-class": "WSC\\SWPlugin\\VariantenExtended\\WSCSWPluginVariantenExtended",
+        "label": {
+            "de-DE": "WSC | Varianten Extended",
+            "en-GB": "WSC | Varianten Extended"
+        }
+    },
+    "autoload": {
+        "psr-4": {
+            "WSC\\SWPlugin\\VariantenExtended\\": "src/"
+        }
+    }
+}

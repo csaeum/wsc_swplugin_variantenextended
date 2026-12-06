@@ -1,0 +1,25 @@
+{
+  "base": "/bundles/wscswpluginvariantenextended/administration/",
+  "entryPoints": {
+    "w-s-c-s-w-plugin-varianten-extended": {
+      "css": [
+        "/bundles/wscswpluginvariantenextended/administration/assets/w-s-c-s-w-plugin-varianten-extended-BrP4qYFs.css"
+      ],
+      "dynamic": [],
+      "js": [
+        "/bundles/wscswpluginvariantenextended/administration/assets/w-s-c-s-w-plugin-varianten-extended-AMba67Ov.js"
+      ],
+      "legacy": false,
+      "preload": []
+    }
+  },
+  "legacy": false,
+  "metadatas": {},
+  "version": [
+    "7.1.0",
+    7,
+    1,
+    0
+  ],
+  "viteServer": null
+}

@@ -1,0 +1,40 @@
+{#
+    Beispiel-Override: Varianten-Artikelnummern als Liste auf der Produktdetailseite.
+
+    Voraussetzung: Plugin-Konfiguration Karte 5 (`variantenDetailActive`) ist aktiv.
+    Der VariantenDetailSubscriber befuellt dann `page.product.children` mit den
+    Geschwister-Varianten als SalesChannel-Entities (inkl. calculatedPrice,
+    translated, cover, options).
+
+    Ablage im Theme (oder eigenen Plugin):
+        <theme>/src/Resources/views/storefront/page/content/product-detail.html.twig
+
+    Override bewusst auf Seiten-Ebene (dort ist `page` im Scope) - NICHT in einem
+    CMS-Element wie buy_widget_ordernumber_container, dort ist `product` nicht
+    garantiert dieselbe Instanz, auf die der Subscriber gewirkt hat.
+
+    Nur die reine SKU-Liste gewuenscht? Den <li>-Inhalt auf
+    {{ variant.productNumber }} reduzieren.
+#}
+{% sw_extends '@Storefront/storefront/page/content/product-detail.html.twig' %}
+
+{% block page_content_blocks %}
+    {{ parent() }}
+
+    {% if page.product.children is defined and page.product.children is not empty %}
+        <div class="wsc-variant-numbers container">
+            <h4>{{ 'detail.productNumberLabel'|trans|sw_sanitize }}</h4>
+            <ul class="list-unstyled">
+                {% for variant in page.product.children %}
+                    <li>
+                        <span class="wsc-variant-number">{{ variant.productNumber }}</span>
+                        {%- if variant.translated.name %} &ndash; {{ variant.translated.name }}{% endif -%}
+                        {%- if variant.calculatedPrice %}
+                            <span class="wsc-variant-price">{{ variant.calculatedPrice.unitPrice|currency }}</span>
+                        {% endif -%}
+                    </li>
+                {% endfor %}
+            </ul>
+        </div>
+    {% endif %}
+{% endblock %}
