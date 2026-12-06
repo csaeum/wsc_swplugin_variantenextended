@@ -2,6 +2,15 @@
 
 declare(strict_types=1);
 
+/*
+ * This file is part of wsc_swplugin_variantenextended.
+ *
+ * (c) Christian Säum <Christian.Saeum@Web-SEO-Consulting.eu> - Web-SEO-Consulting.eu
+ *
+ * This source file is subject to the GNU Affero General Public License v3
+ * that is bundled with this source code in the file LICENSE.
+ */
+
 namespace WSC\SWPlugin\VariantenExtended;
 
 use Doctrine\DBAL\Connection;
@@ -9,6 +18,8 @@ use Shopware\Core\Framework\Plugin;
 use Shopware\Core\Framework\Plugin\Context\ActivateContext;
 use Shopware\Core\Framework\Plugin\Context\InstallContext;
 use Shopware\Core\Framework\Plugin\Context\UpdateContext;
+use Shopware\Core\System\SystemConfig\SystemConfigService;
+use Symfony\Component\DependencyInjection\ContainerInterface;
 use WSC\SWPlugin\VariantenExtended\ScheduledTask\SyncVariantPositionsTask;
 
 class WSCSWPluginVariantenExtended extends Plugin
@@ -32,15 +43,14 @@ class WSCSWPluginVariantenExtended extends Plugin
 
     private function updateTaskInterval(): void
     {
-        $systemConfigService = $this->container->get('Shopware\Core\System\SystemConfig\SystemConfigService');
+        $systemConfigService = $this->getSystemConfigService();
         $configuredInterval  = (int) $systemConfigService->get('WSCSWPluginVariantenExtended.config.scheduledTaskInterval');
 
         if ($configuredInterval <= 0) {
             $configuredInterval = SyncVariantPositionsTask::getDefaultInterval();
         }
 
-        /** @var Connection $connection */
-        $connection = $this->container->get(Connection::class);
+        $connection = $this->getConnection();
 
         $connection->executeStatement(
             'UPDATE `scheduled_task`
@@ -55,11 +65,10 @@ class WSCSWPluginVariantenExtended extends Plugin
 
     private function updateTaskStatus(): void
     {
-        $systemConfigService = $this->container->get('Shopware\Core\System\SystemConfig\SystemConfigService');
+        $systemConfigService = $this->getSystemConfigService();
         $enabled             = (bool) $systemConfigService->get('WSCSWPluginVariantenExtended.config.scheduledTaskEnabled');
 
-        /** @var Connection $connection */
-        $connection = $this->container->get(Connection::class);
+        $connection = $this->getConnection();
 
         $connection->executeStatement(
             'UPDATE `scheduled_task`
@@ -70,5 +79,34 @@ class WSCSWPluginVariantenExtended extends Plugin
                 'taskClass' => SyncVariantPositionsTask::class,
             ]
         );
+    }
+
+    private function requireContainer(): ContainerInterface
+    {
+        if ($this->container === null) {
+            throw new \RuntimeException('The service container is not available.');
+        }
+
+        return $this->container;
+    }
+
+    private function getConnection(): Connection
+    {
+        $connection = $this->requireContainer()->get(Connection::class);
+        if (!$connection instanceof Connection) {
+            throw new \RuntimeException('The database connection is not available.');
+        }
+
+        return $connection;
+    }
+
+    private function getSystemConfigService(): SystemConfigService
+    {
+        $service = $this->requireContainer()->get(SystemConfigService::class);
+        if (!$service instanceof SystemConfigService) {
+            throw new \RuntimeException('The system config service is not available.');
+        }
+
+        return $service;
     }
 }

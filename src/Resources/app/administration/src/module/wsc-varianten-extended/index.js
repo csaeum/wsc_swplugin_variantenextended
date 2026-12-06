@@ -1,7 +1,13 @@
+/*
+ * This file is part of wsc_swplugin_variantenextended.
+ *
+ * (c) Christian Säum <Christian.Saeum@Web-SEO-Consulting.eu> - Web-SEO-Consulting.eu
+ *
+ * This source file is subject to the GNU Affero General Public License v3
+ * that is bundled with this source code in the file LICENSE.
+ */
+
 import './page/wsc-varianten-extended-index';
-import deDE from './snippet/de-DE.json';
-import enGB from './snippet/en-GB.json';
-import frFR from './snippet/fr-FR.json';
 
 Shopware.Module.register('wsc-varianten-extended', {
     type: 'plugin',
@@ -10,12 +16,6 @@ Shopware.Module.register('wsc-varianten-extended', {
     description: 'wsc-varianten-extended.general.descriptionTextModule',
     color: '#ff3d58',
     icon: 'regular-cog',
-
-    snippets: {
-        'de-DE': deDE,
-        'en-GB': enGB,
-        'fr-FR': frFR
-    },
 
     routes: {
         index: {

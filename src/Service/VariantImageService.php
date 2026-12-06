@@ -2,11 +2,21 @@
 
 declare(strict_types=1);
 
+/*
+ * This file is part of wsc_swplugin_variantenextended.
+ *
+ * (c) Christian Säum <Christian.Saeum@Web-SEO-Consulting.eu> - Web-SEO-Consulting.eu
+ *
+ * This source file is subject to the GNU Affero General Public License v3
+ * that is bundled with this source code in the file LICENSE.
+ */
+
 namespace WSC\SWPlugin\VariantenExtended\Service;
 
 use Psr\Log\LoggerInterface;
 use Shopware\Core\Content\Product\ProductEntity;
 use Shopware\Core\Framework\Context;
+use Shopware\Core\Framework\DataAbstractionLayer\Entity;
 use Shopware\Core\Framework\DataAbstractionLayer\EntityCollection;
 use Shopware\Core\Framework\DataAbstractionLayer\EntityRepository;
 use Shopware\Core\Framework\DataAbstractionLayer\Search\Criteria;
@@ -29,6 +39,10 @@ class VariantImageService
 {
     private const CONFIG_PREFIX = 'WSCSWPluginVariantenExtended.config.';
 
+    /**
+     * @param EntityRepository<EntityCollection<Entity>> $productRepository
+     * @param EntityRepository<EntityCollection<Entity>> $productMediaRepository
+     */
     public function __construct(
         private readonly EntityRepository $productRepository,
         private readonly EntityRepository $productMediaRepository,
