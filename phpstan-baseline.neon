@@ -1,0 +1,79 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Do not use Shopware\\Core\\Framework\\Context\:\:createDefaultContext\(\) function in code\.$#'
+			identifier: shopware.disallow.default.context.creation
+			count: 1
+			path: src/Command/AssignVariantImagesCommand.php
+
+		-
+			message: '#^Do not use Shopware\\Core\\Framework\\Context\:\:createDefaultContext\(\) function in code\.$#'
+			identifier: shopware.disallow.default.context.creation
+			count: 1
+			path: src/Command/SyncVariantPositionsCommand.php
+
+		-
+			message: '#^Do not use Shopware\\Core\\Framework\\Context\:\:createDefaultContext\(\) function in code\.$#'
+			identifier: shopware.disallow.default.context.creation
+			count: 1
+			path: src/Command/UpdateVariantNamesCommand.php
+
+		-
+			message: '#^Do not use Shopware\\Core\\Framework\\Context\:\:createDefaultContext\(\) function in code\.$#'
+			identifier: shopware.disallow.default.context.creation
+			count: 1
+			path: src/ScheduledTask/SyncVariantPositionsTaskHandler.php
+
+		-
+			message: '#^Method WSC\\SWPlugin\\VariantenExtended\\Service\\VariantImageService\:\:loadVariants\(\) return type with generic class Shopware\\Core\\Framework\\DataAbstractionLayer\\EntityCollection does not specify its types\: TElement$#'
+			identifier: missingType.generics
+			count: 1
+			path: src/Service/VariantImageService.php
+
+		-
+			message: '#^Parameter \#1 \$variant of method WSC\\SWPlugin\\VariantenExtended\\Service\\VariantImageService\:\:processVariant\(\) expects Shopware\\Core\\Content\\Product\\ProductEntity, Shopware\\Core\\Framework\\DataAbstractionLayer\\Entity given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Service/VariantImageService.php
+
+		-
+			message: '#^EntityRepository method calls are not allowed within loops\. This can lead to unexpected N\:1 queries\.$#'
+			identifier: shopware.noEntityRepositoryInLoop
+			count: 1
+			path: src/Service/VariantPositionSyncService.php
+
+		-
+			message: '#^Method WSC\\SWPlugin\\VariantenExtended\\Service\\VariantUpdateService\:\:loadVariants\(\) return type with generic class Shopware\\Core\\Framework\\DataAbstractionLayer\\EntityCollection does not specify its types\: TElement$#'
+			identifier: missingType.generics
+			count: 1
+			path: src/Service/VariantUpdateService.php
+
+		-
+			message: '#^Parameter \#1 \$variant of method WSC\\SWPlugin\\VariantenExtended\\Service\\VariantUpdateService\:\:processVariant\(\) expects Shopware\\Core\\Content\\Product\\ProductEntity, Shopware\\Core\\Framework\\DataAbstractionLayer\\Entity given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Service/VariantUpdateService.php
+
+		-
+			message: '#^Parameter \#1 \$elements of class Shopware\\Core\\Content\\Product\\ProductCollection constructor expects iterable\<TElement of Shopware\\Core\\Content\\Product\\ProductEntity \= Shopware\\Core\\Content\\Product\\ProductEntity\>, array\<string, Shopware\\Core\\Framework\\DataAbstractionLayer\\Entity\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Subscriber/VariantenDetailSubscriber.php
+
+		-
+			message: '#^EntityRepository method calls are not allowed within loops\. This can lead to unexpected N\:1 queries\.$#'
+			identifier: shopware.noEntityRepositoryInLoop
+			count: 1
+			path: src/Subscriber/VariantenListingSubscriber.php
+
+		-
+			message: '#^Parameter \#1 \$elements of class Shopware\\Core\\Content\\Product\\ProductCollection constructor expects iterable\<TElement of Shopware\\Core\\Content\\Product\\ProductEntity \= Shopware\\Core\\Content\\Product\\ProductEntity\>, array\<string, Shopware\\Core\\Framework\\DataAbstractionLayer\\Entity\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Subscriber/VariantenListingSubscriber.php
+
+		-
+			message: '#^Parameter \#1 \$elements of class Shopware\\Core\\Content\\Product\\SalesChannel\\SalesChannelProductCollection constructor expects iterable\<Shopware\\Core\\Content\\Product\\SalesChannel\\SalesChannelProductEntity\>, array\<string, Shopware\\Core\\Framework\\DataAbstractionLayer\\Entity\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Subscriber/VariantenListingSubscriber.php

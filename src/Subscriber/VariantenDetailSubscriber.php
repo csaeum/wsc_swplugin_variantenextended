@@ -2,10 +2,21 @@
 
 declare(strict_types=1);
 
+/*
+ * This file is part of wsc_swplugin_variantenextended.
+ *
+ * (c) Christian Säum <Christian.Saeum@Web-SEO-Consulting.eu> - Web-SEO-Consulting.eu
+ *
+ * This source file is subject to the GNU Affero General Public License v3
+ * that is bundled with this source code in the file LICENSE.
+ */
+
 namespace WSC\SWPlugin\VariantenExtended\Subscriber;
 
 use Psr\Log\LoggerInterface;
 use Shopware\Core\Content\Product\ProductCollection;
+use Shopware\Core\Framework\DataAbstractionLayer\Entity;
+use Shopware\Core\Framework\DataAbstractionLayer\EntityCollection;
 use Shopware\Core\Framework\DataAbstractionLayer\Search\Criteria;
 use Shopware\Core\Framework\DataAbstractionLayer\Search\Filter\EqualsFilter;
 use Shopware\Core\Framework\DataAbstractionLayer\Search\Sorting\FieldSorting;
@@ -25,6 +36,9 @@ use Symfony\Component\EventDispatcher\EventSubscriberInterface;
  */
 class VariantenDetailSubscriber implements EventSubscriberInterface
 {
+    /**
+     * @param SalesChannelRepository<EntityCollection<Entity>> $salesChannelProductRepository
+     */
     public function __construct(
         private readonly SalesChannelRepository $salesChannelProductRepository,
         private readonly SystemConfigService $systemConfigService,

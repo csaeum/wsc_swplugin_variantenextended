@@ -2,8 +2,8 @@
     "name": "wsc/wsc-sw-plugin-varianten-extended",
     "description": "Extends Shopware 6 product listings with variant children and syncs variant positions",
     "type": "shopware-platform-plugin",
-    "version": "1.7.0",
-    "license": "GPL-3.0-or-later",
+    "version": "2026.12.1",
+    "license": "AGPL-3.0-or-later",
     "authors": [
         {
             "name": "Christian",
@@ -11,13 +11,26 @@
         }
     ],
     "require": {
-        "shopware/core": "~6.6.0 || ~6.7.0"
+        "shopware/core": "~6.6.0 || ~6.7.0",
+        "shopware/storefront": "~6.6.0 || ~6.7.0"
     },
     "extra": {
         "shopware-plugin-class": "WSC\\SWPlugin\\VariantenExtended\\WSCSWPluginVariantenExtended",
         "label": {
             "de-DE": "WSC | Varianten Extended",
             "en-GB": "WSC | Varianten Extended"
+        },
+        "supportLink": {
+            "de-DE": "https://www.Web-SEO-Consulting.eu/support",
+            "en-GB": "https://www.Web-SEO-Consulting.eu/support"
+        },
+        "manufacturerLink": {
+            "de-DE": "https://www.Web-SEO-Consulting.eu",
+            "en-GB": "https://www.Web-SEO-Consulting.eu"
+        },
+        "description": {
+            "de-DE": "Zeigt Varianten im Kategorie-Listing und auf der Produktseite an, synchronisiert Variantenpositionen und aktualisiert Variantennamen, Artikelnummern und Bilder automatisch per Vorlage.",
+            "en-GB": "Shows variants in category listings and on product pages, synchronises variant positions and automatically updates variant names, product numbers and images using templates."
         }
     },
     "autoload": {

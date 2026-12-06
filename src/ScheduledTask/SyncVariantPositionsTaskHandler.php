@@ -2,11 +2,21 @@
 
 declare(strict_types=1);
 
+/*
+ * This file is part of wsc_swplugin_variantenextended.
+ *
+ * (c) Christian Säum <Christian.Saeum@Web-SEO-Consulting.eu> - Web-SEO-Consulting.eu
+ *
+ * This source file is subject to the GNU Affero General Public License v3
+ * that is bundled with this source code in the file LICENSE.
+ */
+
 namespace WSC\SWPlugin\VariantenExtended\ScheduledTask;
 
 use Psr\Log\LoggerInterface;
 use Shopware\Core\Framework\Context;
 use Shopware\Core\Framework\DataAbstractionLayer\EntityRepository;
+use Shopware\Core\Framework\MessageQueue\ScheduledTask\ScheduledTaskCollection;
 use Shopware\Core\Framework\MessageQueue\ScheduledTask\ScheduledTaskHandler;
 use Shopware\Core\System\SystemConfig\SystemConfigService;
 use Symfony\Component\Messenger\Attribute\AsMessageHandler;
@@ -18,6 +28,9 @@ class SyncVariantPositionsTaskHandler extends ScheduledTaskHandler
 {
     private LoggerInterface $logger;
 
+    /**
+     * @param EntityRepository<ScheduledTaskCollection> $scheduledTaskRepository
+     */
     public function __construct(
         EntityRepository $scheduledTaskRepository,
         LoggerInterface $logger,
@@ -28,6 +41,9 @@ class SyncVariantPositionsTaskHandler extends ScheduledTaskHandler
         $this->logger = $logger;
     }
 
+    /**
+     * @return iterable<int, class-string>
+     */
     public static function getHandledMessages(): iterable
     {
         return [SyncVariantPositionsTask::class];
