@@ -2,7 +2,7 @@
     "name": "wsc/wsc-sw-plugin-varianten-extended",
     "description": "Extends Shopware 6 product listings with variant children and syncs variant positions",
     "type": "shopware-platform-plugin",
-    "version": "2026.12.2",
+    "version": "2026.12.3",
     "license": "AGPL-3.0-or-later",
     "authors": [
         {
