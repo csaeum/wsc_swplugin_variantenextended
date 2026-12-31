@@ -65,6 +65,11 @@ jobs:
       - name: Forbidden statements (die, exit, var_dump, print_r, dd, dump)
         run: php .forgejo/scripts/forbidden-calls.php src
 
+      # A plugin service with the name of a core service replaces it (e.g. syncService)
+      - name: Admin service names start with "wsc"
+        if: ${{ !cancelled() }}
+        run: php .forgejo/scripts/admin-service-names.php src/Resources/app/administration/src
+
       - name: composer.json valid
         if: ${{ !cancelled() }}
         run: composer validate --no-check-lock --no-check-publish

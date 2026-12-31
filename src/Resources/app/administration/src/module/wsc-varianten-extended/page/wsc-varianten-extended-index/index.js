@@ -16,7 +16,7 @@ const { Criteria, EntityCollection } = Shopware.Data;
 Component.register('wsc-varianten-extended-index', {
     template,
 
-    inject: ['syncService', 'variantUpdateService', 'variantImageService', 'repositoryFactory'],
+    inject: ['wscVariantPositionSyncService', 'wscVariantUpdateService', 'wscVariantImageService', 'repositoryFactory'],
 
     mixins: [
         Mixin.getByName('notification')
@@ -119,7 +119,7 @@ Component.register('wsc-varianten-extended-index', {
             this.syncShowResults = false;
 
             try {
-                const result = await this.syncService.sync({
+                const result = await this.wscVariantPositionSyncService.sync({
                     dryRun: this.syncDryRun,
                     productIds: this.syncMode === 'all' ? [] : productIds
                 });
@@ -192,7 +192,7 @@ Component.register('wsc-varianten-extended-index', {
                     payload.productIds = productIds;
                 }
 
-                const result = await this.variantUpdateService.update(payload);
+                const result = await this.wscVariantUpdateService.update(payload);
 
                 this.updaterResult = result.data;
                 this.updaterShowResults = true;
@@ -265,7 +265,7 @@ Component.register('wsc-varianten-extended-index', {
                     payload.productIds = productIds;
                 }
 
-                const result = await this.variantImageService.assign(payload);
+                const result = await this.wscVariantImageService.assign(payload);
 
                 this.imageResult = result.data;
                 this.imageShowResults = true;

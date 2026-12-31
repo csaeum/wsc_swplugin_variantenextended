@@ -1,23 +1,15 @@
-## Aktueller Stand — 2026-10-02
+## Aktueller Stand — 2026-12-31
 
-**Aktives Issue:** keins.
+**Aktives Issue:** noch keins.
 
-**Erledigt diese Sitzung:**
-- v1.7.0: Vorgebauter Admin-Build (`src/Resources/public/administration/`, inkl. `.vite/`)
-  ins Repo committet, damit Shops nichts selbst bauen müssen und das Release-ZIP
-  (composer.json + src/) ihn enthält. Zuvor war das Admin-Modul (Einstellungen →
-  Erweiterungen → Varianten Extended) im Testshop unsichtbar, weil nie gebaut.
-  Lokal verifiziert: Modul erscheint, Cards funktionieren; cs-fixer + phpstan grün
-  (Container php:8.4-cli). Tag `v1.7.0` gepusht, `feature/admin-build` gelöscht.
+**Nächster Schritt:** Auf `fix/admin-service-name` weitere Korrekturen sammeln, als nächstes
+`SyncVariantPositionsTaskHandler` (läuft bei jedem Scheduled Task). Danach ein Pull Request,
+dann der Tag. Version in `composer.json` vor dem Tag an den Release-Monat anpassen.
 
-**Nächster Schritt:**
-- Forgejo-Actions-Lauf für Tag `v1.7.0` prüfen: Release + ZIP vorhanden, ZIP enthält
-  `src/Resources/public/administration/`.
-- Optional: Sync / Updater / Bilder im DDEV mal wieder durchtesten.
-
-**Blocker / Offene Fragen:** keine.
+**Blocker / Offene Fragen:** Klicktest der Modulseite steht aus (Positions-Sync als Dry-Run).
 
 **Stolperfallen:**
+- Admin-Services nie ohne `wsc`-Präfix registrieren.
 - **Admin-Build bei jeder Änderung unter `src/Resources/app/administration/` neu bauen**
   und `src/Resources/public/administration/` mitcommitten, sonst fehlt die Änderung im
   Release. Ablauf: Plugin im DDEV aktiv → `ddev exec bin/build-administration.sh` →
