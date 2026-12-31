@@ -6,8 +6,8 @@
 Request, dann der Tag. Version in `composer.json` vor dem Tag an den Release-Monat anpassen.
 Der Schalter `syncVariantPositionsActive` ist neu und standardmäßig aus: im Release nennen.
 
-**Blocker / Offene Fragen:** Klicktest der Modulseite steht aus (Positions-Sync als Dry-Run und
-echt, mit Schalter aus und an).
+**Blocker / Offene Fragen:** keine. Die Modulseite ist im Browser geprüft; Läufe mit mehr als
+einem Paket (über 20 Vaterartikel) nur per Node-Test, der Testshop hat nur einen.
 
 **Stolperfallen:**
 - Admin-Services nie ohne `wsc`-Präfix registrieren.

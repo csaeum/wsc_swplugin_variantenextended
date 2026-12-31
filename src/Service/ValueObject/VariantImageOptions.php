@@ -61,12 +61,18 @@ class VariantImageOptions
         ?SystemConfigService $systemConfig = null
     ): self {
         return new self(
-            dryRun: (bool) ($requestData['dryRun'] ?? $requestData['dry-run'] ?? false),
-            includeParentImages: $requestData['includeParentImages']
+            // An unreadable dryRun value stays a preview
+            dryRun: self::toBool($requestData['dryRun'] ?? $requestData['dry-run'] ?? false, true),
+            includeParentImages: self::toBool($requestData['includeParentImages']
                 ?? $requestData['include-parent-images']
                 ?? $systemConfig?->getBool(self::CONFIG_PREFIX . 'variantImageIncludeParent')
-                ?? false,
+                ?? false),
             productIds: $productIds
         );
+    }
+
+    private static function toBool(mixed $value, bool $fallback = false): bool
+    {
+        return filter_var($value, \FILTER_VALIDATE_BOOL, \FILTER_NULL_ON_FAILURE) ?? $fallback;
     }
 }

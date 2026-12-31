@@ -13,6 +13,7 @@ declare(strict_types=1);
 
 namespace WSC\SWPlugin\VariantenExtended\Service;
 
+use Doctrine\DBAL\Connection;
 use Psr\Log\LoggerInterface;
 use Shopware\Core\Content\Product\ProductEntity;
 use Shopware\Core\Framework\Context;
@@ -47,7 +48,8 @@ class VariantImageService
         private readonly EntityRepository $productRepository,
         private readonly EntityRepository $productMediaRepository,
         private readonly SystemConfigService $systemConfigService,
-        private readonly LoggerInterface $logger
+        private readonly LoggerInterface $logger,
+        private readonly Connection $connection
     ) {
     }
 
@@ -203,7 +205,10 @@ class VariantImageService
         }
 
         if (!$options->dryRun && $this->isActive()) {
-            $this->replaceGallery($variant->getId(), $mediaIds, $context);
+            // All or nothing: a failed write must not leave the variant without images
+            $this->connection->transactional(function () use ($variant, $mediaIds, $context): void {
+                $this->replaceGallery($variant->getId(), $mediaIds, $context);
+            });
         }
 
         $result->addVariantWithImages($variant->getId(), $variant->getProductNumber(), \count($mediaIds));

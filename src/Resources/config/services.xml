@@ -35,6 +35,7 @@
             <argument type="service" id="product_media.repository"/>
             <argument type="service" id="Shopware\Core\System\SystemConfig\SystemConfigService"/>
             <argument type="service" id="logger"/>
+            <argument type="service" id="Doctrine\DBAL\Connection"/>
         </service>
 
         <!-- Command Layer -->
@@ -45,6 +46,7 @@
 
         <service id="WSC\SWPlugin\VariantenExtended\Command\UpdateVariantNamesCommand">
             <argument type="service" id="WSC\SWPlugin\VariantenExtended\Service\VariantUpdateService"/>
+            <argument type="service" id="Shopware\Core\System\SystemConfig\SystemConfigService"/>
             <tag name="console.command"/>
         </service>
 

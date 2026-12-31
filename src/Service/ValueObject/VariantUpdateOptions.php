@@ -62,13 +62,14 @@ class VariantUpdateOptions
         ?SystemConfigService $systemConfig = null
     ): self {
         return new self(
-            dryRun: $requestData['dry-run'] ?? $requestData['dryRun'] ?? false,
-            nameOnly: $requestData['name-only'] ?? $requestData['nameOnly']
+            // An unreadable dryRun value stays a preview
+            dryRun: self::toBool($requestData['dry-run'] ?? $requestData['dryRun'] ?? false, true),
+            nameOnly: self::toBool($requestData['name-only'] ?? $requestData['nameOnly']
                 ?? $systemConfig?->getBool(self::CONFIG_PREFIX . 'variantUpdaterNameOnly')
-                ?? false,
-            numberOnly: $requestData['number-only'] ?? $requestData['numberOnly']
+                ?? false),
+            numberOnly: self::toBool($requestData['number-only'] ?? $requestData['numberOnly']
                 ?? $systemConfig?->getBool(self::CONFIG_PREFIX . 'variantUpdaterNumberOnly')
-                ?? false,
+                ?? false),
             nameTemplate: $requestData['name-template'] ?? $requestData['nameTemplate']
                 ?? $systemConfig?->getString(self::CONFIG_PREFIX . 'variantUpdaterNameTemplate')
                 ?? null,
@@ -76,5 +77,10 @@ class VariantUpdateOptions
                 ?? $systemConfig?->getString(self::CONFIG_PREFIX . 'variantUpdaterNumberTemplate')
                 ?? null
         );
+    }
+
+    private static function toBool(mixed $value, bool $fallback = false): bool
+    {
+        return filter_var($value, \FILTER_VALIDATE_BOOL, \FILTER_NULL_ON_FAILURE) ?? $fallback;
     }
 }

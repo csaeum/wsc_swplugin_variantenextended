@@ -9,6 +9,7 @@
 
 import template from './wsc-varianten-extended-index.html.twig';
 import './wsc-varianten-extended-index.scss';
+import { runInBatches } from './batch';
 
 const { Component, Mixin } = Shopware;
 const { Criteria, EntityCollection } = Shopware.Data;
@@ -82,6 +83,16 @@ Component.register('wsc-varianten-extended-index', {
     methods: {
         createProductCollection() {
             return new EntityCollection('/product', 'product', Shopware.Context.api, this.productCriteria);
+        },
+
+        async getAllParentProductIds() {
+            const criteria = new Criteria(1, null);
+            criteria.addFilter(Criteria.equals('parentId', null));
+            criteria.addFilter(Criteria.range('childCount', { gt: 0 }));
+
+            const result = await this.productRepository.searchIds(criteria);
+
+            return result.data;
         },
 
         // --- Variantenposition-Sync ---
@@ -189,17 +200,21 @@ Component.register('wsc-varianten-extended-index', {
             this.updaterShowResults = false;
 
             try {
-                const payload = { dryRun: this.updaterDryRun };
-                if (this.updaterMode === 'all') {
-                    payload.allProducts = true;
-                } else {
-                    payload.productIds = productIds;
+                const ids = this.updaterMode === 'all' ? await this.getAllParentProductIds() : productIds;
+                if (ids.length === 0) {
+                    this.createNotificationWarning({ message: this.$tc('wsc-varianten-extended.common.noSelection') });
+                    return;
                 }
 
-                const result = await this.wscVariantUpdateService.update(payload);
-
-                this.updaterResult = result.data;
-                this.updaterShowResults = true;
+                const dryRun = this.updaterDryRun;
+                const result = await runInBatches(
+                    ids,
+                    (batch) => this.wscVariantUpdateService.update({ dryRun, productIds: batch }),
+                    (total) => {
+                        this.updaterResult = total;
+                        this.updaterShowResults = true;
+                    }
+                );
 
                 if (result.success) {
                     const key = this.updaterDryRun
@@ -259,20 +274,21 @@ Component.register('wsc-varianten-extended-index', {
             this.imageShowResults = false;
 
             try {
-                const payload = {
-                    dryRun: this.imageDryRun,
-                    includeParentImages: this.imageIncludeParent
-                };
-                if (this.imageMode === 'all') {
-                    payload.allProducts = true;
-                } else {
-                    payload.productIds = productIds;
+                const ids = this.imageMode === 'all' ? await this.getAllParentProductIds() : productIds;
+                if (ids.length === 0) {
+                    this.createNotificationWarning({ message: this.$tc('wsc-varianten-extended.common.noSelection') });
+                    return;
                 }
 
-                const result = await this.wscVariantImageService.assign(payload);
-
-                this.imageResult = result.data;
-                this.imageShowResults = true;
+                const settings = { dryRun: this.imageDryRun, includeParentImages: this.imageIncludeParent };
+                const result = await runInBatches(
+                    ids,
+                    (batch) => this.wscVariantImageService.assign({ ...settings, productIds: batch }),
+                    (total) => {
+                        this.imageResult = total;
+                        this.imageShowResults = true;
+                    }
+                );
 
                 if (result.success) {
                     const key = this.imageDryRun
