@@ -1,13 +1,15 @@
 ## Aktueller Stand — 2026-12-31
 
-**Aktives Issue:** noch keins.
+**Aktives Issue:** noch keins (Mehrsprachigkeit ist als #5 erfasst, gehört nicht zu diesem Branch).
 
 **Nächster Schritt:** Auf `fix/admin-service-name` weitere Korrekturen sammeln, danach ein Pull
 Request, dann der Tag. Version in `composer.json` vor dem Tag an den Release-Monat anpassen.
 Der Schalter `syncVariantPositionsActive` ist neu und standardmäßig aus: im Release nennen.
 
-**Blocker / Offene Fragen:** keine. Die Modulseite ist im Browser geprüft; Läufe mit mehr als
-einem Paket (über 20 Vaterartikel) nur per Node-Test, der Testshop hat nur einen.
+**Blocker / Offene Fragen:** PHPStan und CS-Fixer sind für diesen Branch noch nicht gelaufen
+(erst in der CI nach dem Push). Läufe mit mehr als einem Paket (über 20 Vaterartikel) nur per
+Node-Test geprüft. Im Release nennen: Listing zeigt keine inaktiven Varianten mehr, ab
+Shopware 6.7.13 echte Seitenaufteilung im Variantenlisting.
 
 **Stolperfallen:**
 - Admin-Services nie ohne `wsc`-Präfix registrieren.

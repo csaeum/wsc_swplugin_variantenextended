@@ -99,7 +99,6 @@
         </service>
 
         <service id="WSC\SWPlugin\VariantenExtended\Subscriber\VariantenListingSubscriber">
-            <argument type="service" id="product.repository"/>
             <argument type="service" id="category.repository"/>
             <argument type="service" id="sales_channel.product.repository"/>
             <argument type="service" id="Shopware\Core\System\SystemConfig\SystemConfigService"/>

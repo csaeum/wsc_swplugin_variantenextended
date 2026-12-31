@@ -11,14 +11,10 @@ validation:
       path: src/Service/VariantUpdateService.php
     - identifier: phpstan/argument.type
       path: src/Subscriber/VariantenDetailSubscriber.php
-    - identifier: phpstan/argument.type
-      path: src/Subscriber/VariantenListingSubscriber.php
     - identifier: phpstan/method.deprecated
       path: src/Service/VariantImageService.php
     - identifier: phpstan/method.deprecated
       path: src/Service/VariantUpdateService.php
-    - identifier: phpstan/method.deprecated
-      path: src/Subscriber/VariantenListingSubscriber.php
     - identifier: phpstan/shopware.disallow.default.context.creation
       path: src/Command/AssignVariantImagesCommand.php
     - identifier: phpstan/shopware.disallow.default.context.creation
@@ -29,5 +25,3 @@ validation:
       path: src/ScheduledTask/SyncVariantPositionsTaskHandler.php
     - identifier: phpstan/shopware.noEntityRepositoryInLoop
       path: src/Service/VariantPositionSyncService.php
-    - identifier: phpstan/shopware.noEntityRepositoryInLoop
-      path: src/Subscriber/VariantenListingSubscriber.php
