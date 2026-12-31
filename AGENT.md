@@ -237,8 +237,8 @@ Gleiche Karte, Schalter und Verhalten:
 
 ### Funktion 2 – Variantenposition synchronisieren (VariantPositionSyncService)
 1. **Kernlogik:** SQL-Abgleich zwischen `product_configurator_setting.position`
-   und `property_group_option_translation.position` (MAX-Aggregation zur
-   Vermeidung von Duplikaten).
+   und `property_group_option_translation.position` **der Standardsprache**
+   (`Defaults::LANGUAGE_SYSTEM`).
 2. **Update:** Geänderte Positionen werden per DAL (`productConfiguratorSettingRepository`)
    in Batches aktualisiert.
 3. **Dry-Run:** `SyncOptions::dryRun = true` simuliert den Sync ohne DB-Schreibzugriff.
@@ -271,6 +271,9 @@ Gleiche Karte, Schalter und Verhalten:
 ### Funktion 4 – Varianten-Updater (VariantUpdateService)
 1. **Kernlogik:** Lädt je Vaterartikelnummer den Vater (`parentId = null`) und dessen Varianten
    (`addAssociation('options.group')`); rendert Name/Nummer per `VariantUpdateTemplateRenderer`.
+   **Sprachen:** Namen für die Standardsprache und jede Sprache, in der der Vater einen eigenen Namen
+   hat (Sprachkette inkl. übergeordneter Sprache), geschrieben über `translations` je Sprach-ID.
+   Artikelnummern immer aus der Standardsprache, unabhängig von der Sprache im Admin.
 2. **Templates:** Twig-Templates aus der Konfiguration (`variantUpdaterNameTemplate` /
    `variantUpdaterNumberTemplate`); Fallback-Logik bei leerem Template oder `TwigError`.
    Der Twig-Filter `wsc_slugify` (Extension `Twig\VariantSlugifyExtension`) erzeugt im

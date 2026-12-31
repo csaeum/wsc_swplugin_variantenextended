@@ -1,18 +1,21 @@
 ## Aktueller Stand — 2026-12-31
 
-**Aktives Issue:** #1 (umgesetzt, zwei Ausnahmen bleiben bewusst, siehe `.shopware-extension.yml`).
+**Aktives Issue:** #5 (umgesetzt auf `feature/multilanguage`, baut auf `fix/store-review-findings`
+mit #1 auf).
 
-**Nächster Schritt:** #5 auf eigenem Branch. Festgelegt: Namen je Sprache, in der der Vaterartikel
-einen Namen hat (Sprachvererbung beachten); Artikelnummern aus der Standardsprache; Positions-Sync
-nimmt die Position der Standardsprache statt `MAX`. Danach Tag: ein Release für alles (PR #6 ist
-gemergt, noch nicht getaggt). Version in `composer.json` vor dem Tag an den Monat anpassen.
+**Nächster Schritt:** `feature/multilanguage` pushen, Pull Request (enthält #1 und #5), CI, mergen,
+dann der Tag: ein Release für alles (PR #6 ist gemergt, noch nicht getaggt). Version in
+`composer.json` vor dem Tag an den Monat anpassen.
 
-**Blocker / Offene Fragen:** keine. Testshop hat für #5 die Sprachen de-DE, de-AT (erbt von de-DE)
-und de-CH unter `/de`, `/at`, `/ch`.
+**Blocker / Offene Fragen:** keine. Testshop hat die Sprachen de-DE, de-AT (erbt von de-DE) und
+de-CH unter `/de`, `/at`, `/ch`. Die Reihenfolge der Optionen in Namen und Nummern ist nicht
+festgelegt (war schon vorher so).
 
 **Im Release nennen:**
 - Schalter `syncVariantPositionsActive` ist neu und standardmäßig aus.
 - Modulseite und Endpunkte verlangen Produktrechte.
+- Der Updater schreibt Namen jetzt in allen Sprachen, in denen der Vaterartikel einen Namen hat;
+  Artikelnummern immer aus der Standardsprache. Positions-Sync nutzt die Standardsprache.
 - Listing zeigt keine inaktiven Varianten mehr, Produkte ohne Varianten bleiben erhalten; ab
   Shopware 6.7.13 echte Seitenaufteilung im Variantenlisting.
 
