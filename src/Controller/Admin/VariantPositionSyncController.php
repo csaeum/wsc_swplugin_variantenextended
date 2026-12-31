@@ -32,16 +32,25 @@ class VariantPositionSyncController extends AbstractController
     #[Route(
         path: '/api/_action/wsc-sync-variant-positions/sync',
         name: 'api.action.wsc.sync.variant.positions',
-        methods: ['POST']
+        methods: ['POST'],
+        defaults: ['_acl' => ['product:update']]
     )]
     public function sync(Request $request, Context $context): JsonResponse
     {
         $data = $this->getRequestData($request);
 
+        // Writing must be requested explicitly, a missing or unreadable value stays a preview
+        $dryRun     = filter_var($data['dryRun'] ?? true, \FILTER_VALIDATE_BOOL, \FILTER_NULL_ON_FAILURE) ?? true;
+        $productIds = $this->extractProductIds($data);
+
+        if (!$dryRun && $productIds === [] && !filter_var($data['allProducts'] ?? false, \FILTER_VALIDATE_BOOL)) {
+            return new JsonResponse(['success' => false, 'error' => 'No products selected'], 400);
+        }
+
         return $this->runSync(
             new SyncOptions(
-                dryRun: (bool) ($data['dryRun'] ?? false),
-                productIds: $this->extractProductIds($data)
+                dryRun: $dryRun,
+                productIds: $productIds
             ),
             $context
         );
@@ -50,7 +59,8 @@ class VariantPositionSyncController extends AbstractController
     #[Route(
         path: '/api/_action/wsc-sync-variant-positions/preview',
         name: 'api.action.wsc.sync.variant.positions.preview',
-        methods: ['POST']
+        methods: ['POST'],
+        defaults: ['_acl' => ['product:read']]
     )]
     public function preview(Request $request, Context $context): JsonResponse
     {
@@ -78,6 +88,8 @@ class VariantPositionSyncController extends AbstractController
             return new JsonResponse([
                 'success' => true,
                 'data'    => [
+                    'active'         => $this->syncService->isActive(),
+                    'dryRun'         => $options->dryRun,
                     'unchangedCount' => $result->unchangedCount,
                     'skippedCount'   => $result->skippedCount,
                     'updatedCount'   => $result->updatedCount,

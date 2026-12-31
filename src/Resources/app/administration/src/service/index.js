@@ -13,17 +13,18 @@ import VariantImageService from './variant-image.service';
 
 const { Application } = Shopware;
 
-Application.addServiceProvider('syncService', (container) => {
+// Service names are global: always use the "wsc" prefix, otherwise a core service gets replaced
+Application.addServiceProvider('wscVariantPositionSyncService', (container) => {
     const initContainer = Application.getContainer('init');
     return new SyncService(initContainer.httpClient, container.loginService);
 });
 
-Application.addServiceProvider('variantUpdateService', (container) => {
+Application.addServiceProvider('wscVariantUpdateService', (container) => {
     const initContainer = Application.getContainer('init');
     return new VariantUpdateService(initContainer.httpClient, container.loginService);
 });
 
-Application.addServiceProvider('variantImageService', (container) => {
+Application.addServiceProvider('wscVariantImageService', (container) => {
     const initContainer = Application.getContainer('init');
     return new VariantImageService(initContainer.httpClient, container.loginService);
 });

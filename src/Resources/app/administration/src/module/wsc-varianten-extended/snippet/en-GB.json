@@ -29,6 +29,8 @@
             "dryRunInfoText": "This is a preview. Turn off dry-run mode to apply the changes.",
             "completeTitle": "Synchronisation completed",
             "completeText": "The variant positions were synchronised successfully.",
+            "inactiveWarningTitle": "Feature disabled",
+            "inactiveWarningText": "The feature is disabled in the plugin configuration (syncVariantPositionsActive). No changes were saved.",
             "notifications": {
                 "success": "{count} position synchronised | {count} positions synchronised",
                 "previewSuccess": "{count} position would be updated | {count} positions would be updated",

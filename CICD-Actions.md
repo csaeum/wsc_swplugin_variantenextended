@@ -5,7 +5,7 @@ Läuft bei jedem Push und Pull Request. Release-Job nur bei Tags `vJJJJ-MM-X`.
 
 | Job | Prüft |
 |-----|-------|
-| `php` | verbotene Aufrufe (`die`, `exit`, `var_dump`, `print_r`, `dd`, `dump`), `composer validate`, `composer audit`, PHP-CS-Fixer (PSR-12 + AGPL-Header), PHPStan Level 8 mit `shopwarelabs/phpstan-shopware`, PHPUnit (falls Tests vorhanden) |
+| `php` | verbotene Aufrufe (`die`, `exit`, `var_dump`, `print_r`, `dd`, `dump`), `composer validate`, Admin-Service-Namen (Präfix `wsc`), `composer audit`, PHP-CS-Fixer (PSR-12 + AGPL-Header), PHPStan Level 8 mit `shopwarelabs/phpstan-shopware`, PHPUnit (falls Tests vorhanden) |
 | `store` | `shopware-cli extension validate` gegen die neueste und älteste unterstützte Shopware-Version, auf dem Paket wie es ausgeliefert wird (`git archive`) |
 | `security` | Gitleaks (komplette Historie), Trivy (HIGH/CRITICAL), Semgrep (p/php, p/javascript, p/security-audit, p/secrets) |
 | `release` | nur Tags, nur wenn alle Jobs grün: Tag = Version in `composer.json`, ZIP bauen, ZIP gegen Shopware-Paketregeln prüfen, Forgejo-Release mit Notizen und ZIP |
@@ -24,6 +24,9 @@ Steuert `.gitattributes` als Positivliste: `composer.json`, `LICENSE`, `README.m
 
 ```bash
 php .forgejo/scripts/forbidden-calls.php src
+php .forgejo/scripts/admin-service-names.php src/Resources/app/administration/src
+# Unit tests, no database; set SHOPWARE_AUTOLOAD if there is no vendor/ next to the plugin
+SHOPWARE_AUTOLOAD=/var/www/html/vendor/autoload.php phpunit
 shopware-cli extension validate <Pfad-zum-Plugin> --check-against highest
 ```
 

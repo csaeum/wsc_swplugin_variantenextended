@@ -59,21 +59,3 @@ parameters:
 			identifier: argument.type
 			count: 1
 			path: src/Subscriber/VariantenDetailSubscriber.php
-
-		-
-			message: '#^EntityRepository method calls are not allowed within loops\. This can lead to unexpected N\:1 queries\.$#'
-			identifier: shopware.noEntityRepositoryInLoop
-			count: 1
-			path: src/Subscriber/VariantenListingSubscriber.php
-
-		-
-			message: '#^Parameter \#1 \$elements of class Shopware\\Core\\Content\\Product\\ProductCollection constructor expects iterable\<TElement of Shopware\\Core\\Content\\Product\\ProductEntity \= Shopware\\Core\\Content\\Product\\ProductEntity\>, array\<string, Shopware\\Core\\Framework\\DataAbstractionLayer\\Entity\> given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Subscriber/VariantenListingSubscriber.php
-
-		-
-			message: '#^Parameter \#1 \$elements of class Shopware\\Core\\Content\\Product\\SalesChannel\\SalesChannelProductCollection constructor expects iterable\<Shopware\\Core\\Content\\Product\\SalesChannel\\SalesChannelProductEntity\>, array\<string, Shopware\\Core\\Framework\\DataAbstractionLayer\\Entity\> given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Subscriber/VariantenListingSubscriber.php

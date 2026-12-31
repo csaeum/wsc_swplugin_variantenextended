@@ -69,6 +69,12 @@ class SyncVariantPositionsCommand extends Command
             $io->note(sprintf('Filter aktiv: productId=%s', $productId));
         }
 
+        if (!$dryRun && !$this->syncService->isActive()) {
+            $io->error('Die Funktion ist deaktiviert (syncVariantPositionsActive). Nur --dry-run ist möglich.');
+
+            return Command::FAILURE;
+        }
+
         $io->section('Lade Product-Configurator-Settings...');
 
         $options = new SyncOptions(

@@ -37,10 +37,18 @@ class VariantPositionSyncService
     ) {
     }
 
+    public function isActive(): bool
+    {
+        return (bool) $this->systemConfigService->get('WSCSWPluginVariantenExtended.config.syncVariantPositionsActive');
+    }
+
     public function syncPositions(SyncOptions $options, Context $context): SyncResult
     {
         $debug = (bool) $this->systemConfigService->get('WSCSWPluginVariantenExtended.config.syncVariantPositionsDebug');
         $startTime = microtime(true);
+
+        // Guard: without activation every run is a preview
+        $write = !$options->dryRun && $this->isActive();
 
         try {
             $results = $this->fetchConfiguratorSettings($options);
@@ -94,7 +102,7 @@ class VariantPositionSyncService
                 }
 
                 if (count($updatePayload) >= $options->batchSize) {
-                    if (!$options->dryRun) {
+                    if ($write) {
                         $this->productConfiguratorSettingRepository->update($updatePayload, $context);
                     }
                     $updateCount  += count($updatePayload);
@@ -103,7 +111,7 @@ class VariantPositionSyncService
             }
 
             if (!empty($updatePayload)) {
-                if (!$options->dryRun) {
+                if ($write) {
                     $this->productConfiguratorSettingRepository->update($updatePayload, $context);
                 }
                 $updateCount += count($updatePayload);

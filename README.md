@@ -11,7 +11,7 @@
 
 Dieses Plugin kombiniert sechs unabhängige Funktionen für Shopware 6:
 
-1. **Varianten im Listing (`product.children`)** – Lädt die Varianten-Kinder eines Produkts im Kategorie-Listing nach, sodass im Twig-Template auf `product.children` zugegriffen werden kann (z. B. für das Trusted Shops Widget als kommaseparierte SKUs via `data-sku`).
+1. **Varianten im Listing (`product.children`)** – Lädt die verkaufbaren Varianten-Kinder eines Produkts im Kategorie-Listing nach, sodass im Twig-Template auf `product.children` zugegriffen werden kann (z. B. für das Trusted Shops Widget als kommaseparierte SKUs via `data-sku`).
 
 2. **Variantenlisting per Kategorie** – Ersetzt in einer markierten Kategorie die Hauptartikel vollständig durch ihre Varianten. Aktivierung erfolgt über ein Custom Field direkt an der Kategorie. Die Varianten werden mit Cover-Bild geladen und sind sofort im Listing sichtbar.
 
@@ -89,6 +89,7 @@ Soll der automatische Sync aktiv sein, den Schalter auf **ON** stellen und speic
 
 | Einstellung | Typ | Standard | Beschreibung |
 |---|---|---|---|
+| `syncVariantPositionsActive` | bool | false | Positions-Sync freischalten; ohne ihn schreiben weder Admin-Modul noch CLI oder Task |
 | `scheduledTaskEnabled` | bool | false | Automatischen Hintergrund-Sync aktivieren |
 | `scheduledTaskInterval` | int | 3600 | Intervall in Sekunden (3600 = 1 Std., 86400 = 1 Tag) |
 | `syncVariantPositionsDebug` | bool | false | Debug-Logging ins Shopware-Log |
@@ -142,6 +143,8 @@ Das Plugin legt beim ersten Start automatisch das Custom Field **`custom_kategor
 4. Switch **„Variantenlisting aktivieren"** auf **ON** stellen und speichern
 
 → In dieser Kategorie werden ab sofort die einzelnen Varianten im Listing angezeigt, nicht die Hauptartikel. Jede Variante erscheint mit eigenem Cover-Bild.
+
+Produkte ohne Varianten bleiben im Listing, inaktive Varianten werden nicht angezeigt. Ab Shopware 6.7.13 listet Shopware die Varianten selbst, Trefferzahl und Seitenaufteilung stimmen dann. Bei älteren Versionen werden die Treffer nachträglich durch die Varianten ersetzt: eine Seite kann mehr Artikel zeigen als eingestellt, und die Trefferzahl zählt die Hauptartikel.
 
 ### Hinweis
 

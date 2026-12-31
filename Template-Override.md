@@ -8,7 +8,7 @@ Theme per Override ergänzt werden. Es gibt zwei Datenquellen:
 
 | Funktion | Event / Subscriber | Twig-Variable | Entity-Typ |
 |---|---|---|---|
-| 1 – Varianten im Listing | `ProductListingResultEvent` / `VariantenListingSubscriber` | `product.children` | `ProductEntity` (voll geladen) |
+| 1 – Varianten im Listing | `ProductListingResultEvent` / `VariantenListingSubscriber` | `product.children` | `SalesChannelProductEntity`, nur verkaufbare Varianten |
 | 6 – Varianten auf der Detailseite | `ProductPageLoadedEvent` / `VariantenDetailSubscriber` | `page.product.children` | `SalesChannelProductEntity` (mit `calculatedPrice`, `translated`, `cover`, `options`) |
 
 **Hinweis:** Die Children werden vollständig geladen (kein Partial-Loading). An
@@ -17,7 +17,7 @@ Theme per Override ergänzt werden. Es gibt zwei Datenquellen:
 
 Läuft stattdessen Funktion 1's zweiter Zweig, das kategoriebasierte
 Variantenlisting (`isCategoryVariantenListing()`), werden die Varianten direkt als
-eigenständige Produkte ins Listing-Ergebnis eingesetzt. Dann existiert
+eigenständige Produkte gelistet. Produkte ohne Varianten bleiben erhalten. Dann existiert
 `product.children` nicht – die Artikelnummer steht direkt an `product.productNumber`.
 
 ---

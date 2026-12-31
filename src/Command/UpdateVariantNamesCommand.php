@@ -14,6 +14,7 @@ declare(strict_types=1);
 namespace WSC\SWPlugin\VariantenExtended\Command;
 
 use Shopware\Core\Framework\Context;
+use Shopware\Core\System\SystemConfig\SystemConfigService;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
@@ -31,7 +32,8 @@ use WSC\SWPlugin\VariantenExtended\Service\VariantUpdateService;
 class UpdateVariantNamesCommand extends Command
 {
     public function __construct(
-        private readonly VariantUpdateService $variantUpdateService
+        private readonly VariantUpdateService $variantUpdateService,
+        private readonly SystemConfigService $systemConfigService
     ) {
         parent::__construct();
     }
@@ -129,11 +131,14 @@ class UpdateVariantNamesCommand extends Command
             }
         }
 
-        $options = VariantUpdateOptions::fromArray([
-            'dry-run'     => $dryRun,
-            'name-only'   => $input->getOption('name-only'),
-            'number-only' => $input->getOption('number-only'),
-        ]);
+        // A flag on the command line replaces both configured defaults
+        $request = ['dry-run' => $dryRun];
+        if ($input->getOption('name-only') || $input->getOption('number-only')) {
+            $request['name-only']   = $input->getOption('name-only');
+            $request['number-only'] = $input->getOption('number-only');
+        }
+
+        $options = VariantUpdateOptions::fromRequestWithDefaults($request, $this->systemConfigService);
 
         if ($dryRun) {
             $io->note('Dry-Run Modus aktiv – es werden keine Änderungen vorgenommen.');

@@ -9,6 +9,7 @@
 
 import template from './wsc-varianten-extended-index.html.twig';
 import './wsc-varianten-extended-index.scss';
+import { runInBatches } from './batch';
 
 const { Component, Mixin } = Shopware;
 const { Criteria, EntityCollection } = Shopware.Data;
@@ -16,7 +17,7 @@ const { Criteria, EntityCollection } = Shopware.Data;
 Component.register('wsc-varianten-extended-index', {
     template,
 
-    inject: ['syncService', 'variantUpdateService', 'variantImageService', 'repositoryFactory'],
+    inject: ['wscVariantPositionSyncService', 'wscVariantUpdateService', 'wscVariantImageService', 'repositoryFactory'],
 
     mixins: [
         Mixin.getByName('notification')
@@ -84,6 +85,16 @@ Component.register('wsc-varianten-extended-index', {
             return new EntityCollection('/product', 'product', Shopware.Context.api, this.productCriteria);
         },
 
+        async getAllParentProductIds() {
+            const criteria = new Criteria(1, null);
+            criteria.addFilter(Criteria.equals('parentId', null));
+            criteria.addFilter(Criteria.range('childCount', { gt: 0 }));
+
+            const result = await this.productRepository.searchIds(criteria);
+
+            return result.data;
+        },
+
         // --- Variantenposition-Sync ---
         onSyncModeChange(value) {
             this.syncMode = value;
@@ -119,15 +130,19 @@ Component.register('wsc-varianten-extended-index', {
             this.syncShowResults = false;
 
             try {
-                const result = await this.syncService.sync({
-                    dryRun: this.syncDryRun,
-                    productIds: this.syncMode === 'all' ? [] : productIds
-                });
+                const payload = { dryRun: this.syncDryRun };
+                if (this.syncMode === 'all') {
+                    payload.allProducts = true;
+                } else {
+                    payload.productIds = productIds;
+                }
+
+                const result = await this.wscVariantPositionSyncService.sync(payload);
 
                 this.syncResult = result.data;
                 this.syncShowResults = true;
 
-                if (result.success) {
+                if (result.success && (this.syncResult.active || this.syncDryRun)) {
                     const key = this.syncDryRun
                         ? 'wsc-varianten-extended.sync.notifications.previewSuccess'
                         : 'wsc-varianten-extended.sync.notifications.success';
@@ -185,17 +200,21 @@ Component.register('wsc-varianten-extended-index', {
             this.updaterShowResults = false;
 
             try {
-                const payload = { dryRun: this.updaterDryRun };
-                if (this.updaterMode === 'all') {
-                    payload.allProducts = true;
-                } else {
-                    payload.productIds = productIds;
+                const ids = this.updaterMode === 'all' ? await this.getAllParentProductIds() : productIds;
+                if (ids.length === 0) {
+                    this.createNotificationWarning({ message: this.$tc('wsc-varianten-extended.common.noSelection') });
+                    return;
                 }
 
-                const result = await this.variantUpdateService.update(payload);
-
-                this.updaterResult = result.data;
-                this.updaterShowResults = true;
+                const dryRun = this.updaterDryRun;
+                const result = await runInBatches(
+                    ids,
+                    (batch) => this.wscVariantUpdateService.update({ dryRun, productIds: batch }),
+                    (total) => {
+                        this.updaterResult = total;
+                        this.updaterShowResults = true;
+                    }
+                );
 
                 if (result.success) {
                     const key = this.updaterDryRun
@@ -255,20 +274,21 @@ Component.register('wsc-varianten-extended-index', {
             this.imageShowResults = false;
 
             try {
-                const payload = {
-                    dryRun: this.imageDryRun,
-                    includeParentImages: this.imageIncludeParent
-                };
-                if (this.imageMode === 'all') {
-                    payload.allProducts = true;
-                } else {
-                    payload.productIds = productIds;
+                const ids = this.imageMode === 'all' ? await this.getAllParentProductIds() : productIds;
+                if (ids.length === 0) {
+                    this.createNotificationWarning({ message: this.$tc('wsc-varianten-extended.common.noSelection') });
+                    return;
                 }
 
-                const result = await this.variantImageService.assign(payload);
-
-                this.imageResult = result.data;
-                this.imageShowResults = true;
+                const settings = { dryRun: this.imageDryRun, includeParentImages: this.imageIncludeParent };
+                const result = await runInBatches(
+                    ids,
+                    (batch) => this.wscVariantImageService.assign({ ...settings, productIds: batch }),
+                    (total) => {
+                        this.imageResult = total;
+                        this.imageShowResults = true;
+                    }
+                );
 
                 if (result.success) {
                     const key = this.imageDryRun

@@ -44,6 +44,19 @@
         <title lang="fr-FR">Comportement de synchronisation (position des variantes)</title>
 
         <input-field type="bool">
+            <name>syncVariantPositionsActive</name>
+            <label>Activate variant position sync</label>
+            <label lang="en-GB">Activate variant position sync</label>
+            <label lang="de-DE">Variantenposition-Sync aktivieren</label>
+            <label lang="fr-FR">Activer la synchronisation des positions</label>
+            <defaultValue>false</defaultValue>
+            <helpText>Guard: while disabled, neither the admin module, the CLI command nor the scheduled task writes any changes (dry-run/preview still works).</helpText>
+            <helpText lang="en-GB">Guard: while disabled, neither the admin module, the CLI command nor the scheduled task writes any changes (dry-run/preview still works).</helpText>
+            <helpText lang="de-DE">Guard: Solange deaktiviert, schreiben weder Admin-Modul noch CLI-Befehl oder Scheduled Task Änderungen (Dry-Run/Vorschau funktioniert trotzdem).</helpText>
+            <helpText lang="fr-FR">Verrou : tant qu'elle est désactivée, ni le module admin, ni la commande CLI, ni la tâche planifiée n'écrivent de modifications (l'aperçu fonctionne quand même).</helpText>
+        </input-field>
+
+        <input-field type="bool">
             <name>scheduledTaskEnabled</name>
             <label>Enable automatic background synchronisation</label>
             <label lang="en-GB">Enable automatic background synchronisation</label>

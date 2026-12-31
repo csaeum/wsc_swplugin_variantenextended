@@ -1,23 +1,22 @@
-## Aktueller Stand — 2026-10-02
+## Aktueller Stand — 2026-12-31
 
-**Aktives Issue:** keins.
+**Aktives Issue:** noch keins (Mehrsprachigkeit ist als #5 erfasst, gehört nicht zu diesem Branch).
 
-**Erledigt diese Sitzung:**
-- v1.7.0: Vorgebauter Admin-Build (`src/Resources/public/administration/`, inkl. `.vite/`)
-  ins Repo committet, damit Shops nichts selbst bauen müssen und das Release-ZIP
-  (composer.json + src/) ihn enthält. Zuvor war das Admin-Modul (Einstellungen →
-  Erweiterungen → Varianten Extended) im Testshop unsichtbar, weil nie gebaut.
-  Lokal verifiziert: Modul erscheint, Cards funktionieren; cs-fixer + phpstan grün
-  (Container php:8.4-cli). Tag `v1.7.0` gepusht, `feature/admin-build` gelöscht.
+**Nächster Schritt:** `fix/admin-service-name` pushen, Pull Request anlegen, CI prüfen, mergen, dann
+Tag. `composer.json` steht auf 2026.12.5: gilt nur für einen Tag im Dezember 2026.
 
-**Nächster Schritt:**
-- Forgejo-Actions-Lauf für Tag `v1.7.0` prüfen: Release + ZIP vorhanden, ZIP enthält
-  `src/Resources/public/administration/`.
-- Optional: Sync / Updater / Bilder im DDEV mal wieder durchtesten.
+**Blocker / Offene Fragen:** keine. PHPStan, CS-Fixer und PHPUnit liefen lokal ohne Befund; die
+Formatmeldungen der lokalen `shopware-cli` gab es schon auf `main`. Läufe mit mehr als einem Paket
+(über 20 Vaterartikel) nur per Node-Test geprüft.
 
-**Blocker / Offene Fragen:** keine.
+**Im Release nennen:**
+- Schalter `syncVariantPositionsActive` ist neu und standardmäßig aus.
+- Modulseite und Endpunkte verlangen Produktrechte.
+- Listing zeigt keine inaktiven Varianten mehr, Produkte ohne Varianten bleiben erhalten; ab
+  Shopware 6.7.13 echte Seitenaufteilung im Variantenlisting.
 
 **Stolperfallen:**
+- Admin-Services nie ohne `wsc`-Präfix registrieren.
 - **Admin-Build bei jeder Änderung unter `src/Resources/app/administration/` neu bauen**
   und `src/Resources/public/administration/` mitcommitten, sonst fehlt die Änderung im
   Release. Ablauf: Plugin im DDEV aktiv → `ddev exec bin/build-administration.sh` →
