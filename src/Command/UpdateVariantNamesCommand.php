@@ -13,6 +13,7 @@ declare(strict_types=1);
 
 namespace WSC\SWPlugin\VariantenExtended\Command;
 
+use Shopware\Core\Framework\Api\Context\SystemSource;
 use Shopware\Core\Framework\Context;
 use Shopware\Core\System\SystemConfig\SystemConfigService;
 use Symfony\Component\Console\Attribute\AsCommand;
@@ -76,7 +77,7 @@ class UpdateVariantNamesCommand extends Command
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $io      = new SymfonyStyle($input, $output);
-        $context = Context::createDefaultContext();
+        $context = new Context(new SystemSource());
 
         $io->title('Varianten-Updater (Namen & Nummern)');
 

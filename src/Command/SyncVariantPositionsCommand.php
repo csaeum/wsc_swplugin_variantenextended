@@ -13,6 +13,7 @@ declare(strict_types=1);
 
 namespace WSC\SWPlugin\VariantenExtended\Command;
 
+use Shopware\Core\Framework\Api\Context\SystemSource;
 use Shopware\Core\Framework\Context;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
@@ -55,7 +56,7 @@ class SyncVariantPositionsCommand extends Command
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $io        = new SymfonyStyle($input, $output);
-        $context   = Context::createDefaultContext();
+        $context   = new Context(new SystemSource());
         $dryRun    = (bool) $input->getOption('dry-run');
         $productId = $input->getOption('product-id');
 

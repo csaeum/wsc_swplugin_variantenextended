@@ -14,6 +14,7 @@ declare(strict_types=1);
 namespace WSC\SWPlugin\VariantenExtended\ScheduledTask;
 
 use Psr\Log\LoggerInterface;
+use Shopware\Core\Framework\Api\Context\SystemSource;
 use Shopware\Core\Framework\Context;
 use Shopware\Core\Framework\DataAbstractionLayer\EntityRepository;
 use Shopware\Core\Framework\MessageQueue\ScheduledTask\ScheduledTaskCollection;
@@ -61,7 +62,7 @@ class SyncVariantPositionsTaskHandler extends ScheduledTaskHandler
         );
 
         try {
-            $result = $this->syncService->syncPositions($options, Context::createDefaultContext());
+            $result = $this->syncService->syncPositions($options, new Context(new SystemSource()));
 
             if ($result->success) {
                 $this->logger->info('WSC VariantPositionSync: Geplante Synchronisation erfolgreich abgeschlossen', [

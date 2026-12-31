@@ -1,13 +1,14 @@
 ## Aktueller Stand — 2026-12-31
 
-**Aktives Issue:** noch keins (Mehrsprachigkeit ist als #5 erfasst, gehört nicht zu diesem Branch).
+**Aktives Issue:** #1 (umgesetzt, zwei Ausnahmen bleiben bewusst, siehe `.shopware-extension.yml`).
 
-**Nächster Schritt:** `fix/admin-service-name` pushen, Pull Request anlegen, CI prüfen, mergen, dann
-Tag. `composer.json` steht auf 2026.12.5: gilt nur für einen Tag im Dezember 2026.
+**Nächster Schritt:** #5 auf eigenem Branch. Festgelegt: Namen je Sprache, in der der Vaterartikel
+einen Namen hat (Sprachvererbung beachten); Artikelnummern aus der Standardsprache; Positions-Sync
+nimmt die Position der Standardsprache statt `MAX`. Danach Tag: ein Release für alles (PR #6 ist
+gemergt, noch nicht getaggt). Version in `composer.json` vor dem Tag an den Monat anpassen.
 
-**Blocker / Offene Fragen:** keine. PHPStan, CS-Fixer und PHPUnit liefen lokal ohne Befund; die
-Formatmeldungen der lokalen `shopware-cli` gab es schon auf `main`. Läufe mit mehr als einem Paket
-(über 20 Vaterartikel) nur per Node-Test geprüft.
+**Blocker / Offene Fragen:** keine. Testshop hat für #5 die Sprachen de-DE, de-AT (erbt von de-DE)
+und de-CH unter `/de`, `/at`, `/ch`.
 
 **Im Release nennen:**
 - Schalter `syncVariantPositionsActive` ist neu und standardmäßig aus.

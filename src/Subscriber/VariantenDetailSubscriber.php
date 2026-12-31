@@ -16,7 +16,6 @@ namespace WSC\SWPlugin\VariantenExtended\Subscriber;
 use Psr\Log\LoggerInterface;
 use Shopware\Core\Content\Product\ProductCollection;
 use Shopware\Core\Framework\DataAbstractionLayer\Entity;
-use Shopware\Core\Framework\DataAbstractionLayer\EntityCollection;
 use Shopware\Core\Framework\DataAbstractionLayer\Search\Criteria;
 use Shopware\Core\Framework\DataAbstractionLayer\Search\Filter\EqualsFilter;
 use Shopware\Core\Framework\DataAbstractionLayer\Search\Sorting\FieldSorting;
@@ -37,7 +36,7 @@ use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 class VariantenDetailSubscriber implements EventSubscriberInterface
 {
     /**
-     * @param SalesChannelRepository<EntityCollection<Entity>> $salesChannelProductRepository
+     * @param SalesChannelRepository<ProductCollection> $salesChannelProductRepository
      */
     public function __construct(
         private readonly SalesChannelRepository $salesChannelProductRepository,
