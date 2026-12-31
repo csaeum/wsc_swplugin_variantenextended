@@ -39,7 +39,8 @@ class VariantUpdateController extends AbstractController
     #[Route(
         path: '/api/_action/wsc-variant-updater/update',
         name: 'api.action.wsc.variant.updater.update',
-        methods: ['POST']
+        methods: ['POST'],
+        defaults: ['_acl' => ['product:update']]
     )]
     public function update(Request $request, Context $context): JsonResponse
     {
@@ -80,7 +81,8 @@ class VariantUpdateController extends AbstractController
     #[Route(
         path: '/api/_action/wsc-variant-updater/config',
         name: 'api.action.wsc.variant.updater.config',
-        methods: ['GET']
+        methods: ['GET'],
+        defaults: ['_acl' => ['product:read']]
     )]
     public function getConfig(): JsonResponse
     {

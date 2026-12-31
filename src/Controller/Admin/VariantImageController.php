@@ -37,7 +37,8 @@ class VariantImageController extends AbstractController
     #[Route(
         path: '/api/_action/wsc-variant-images/assign',
         name: 'api.action.wsc.variant.images.assign',
-        methods: ['POST']
+        methods: ['POST'],
+        defaults: ['_acl' => ['product:update']]
     )]
     public function assign(Request $request, Context $context): JsonResponse
     {

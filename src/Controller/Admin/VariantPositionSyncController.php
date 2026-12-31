@@ -32,7 +32,8 @@ class VariantPositionSyncController extends AbstractController
     #[Route(
         path: '/api/_action/wsc-sync-variant-positions/sync',
         name: 'api.action.wsc.sync.variant.positions',
-        methods: ['POST']
+        methods: ['POST'],
+        defaults: ['_acl' => ['product:update']]
     )]
     public function sync(Request $request, Context $context): JsonResponse
     {
@@ -58,7 +59,8 @@ class VariantPositionSyncController extends AbstractController
     #[Route(
         path: '/api/_action/wsc-sync-variant-positions/preview',
         name: 'api.action.wsc.sync.variant.positions.preview',
-        methods: ['POST']
+        methods: ['POST'],
+        defaults: ['_acl' => ['product:read']]
     )]
     public function preview(Request $request, Context $context): JsonResponse
     {

@@ -20,7 +20,8 @@ Shopware.Module.register('wsc-varianten-extended', {
     routes: {
         index: {
             component: 'wsc-varianten-extended-index',
-            path: 'index'
+            path: 'index',
+            meta: { privilege: 'product.editor' }
         }
     },
 
@@ -30,6 +31,7 @@ Shopware.Module.register('wsc-varianten-extended', {
         to: 'wsc.varianten.extended.index',
         icon: 'regular-cog',
         name: 'wsc-varianten-extended',
-        label: 'wsc-varianten-extended.general.mainMenuItemGeneral'
+        label: 'wsc-varianten-extended.general.mainMenuItemGeneral',
+        privilege: 'product.editor'
     }]
 });
