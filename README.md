@@ -89,6 +89,7 @@ Soll der automatische Sync aktiv sein, den Schalter auf **ON** stellen und speic
 
 | Einstellung | Typ | Standard | Beschreibung |
 |---|---|---|---|
+| `syncVariantPositionsActive` | bool | false | Positions-Sync freischalten; ohne ihn schreiben weder Admin-Modul noch CLI oder Task |
 | `scheduledTaskEnabled` | bool | false | Automatischen Hintergrund-Sync aktivieren |
 | `scheduledTaskInterval` | int | 3600 | Intervall in Sekunden (3600 = 1 Std., 86400 = 1 Tag) |
 | `syncVariantPositionsDebug` | bool | false | Debug-Logging ins Shopware-Log |

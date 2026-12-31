@@ -2,11 +2,12 @@
 
 **Aktives Issue:** noch keins.
 
-**Nächster Schritt:** Auf `fix/admin-service-name` weitere Korrekturen sammeln, als nächstes
-`SyncVariantPositionsTaskHandler` (läuft bei jedem Scheduled Task). Danach ein Pull Request,
-dann der Tag. Version in `composer.json` vor dem Tag an den Release-Monat anpassen.
+**Nächster Schritt:** Auf `fix/admin-service-name` weitere Korrekturen sammeln, danach ein Pull
+Request, dann der Tag. Version in `composer.json` vor dem Tag an den Release-Monat anpassen.
+Der Schalter `syncVariantPositionsActive` ist neu und standardmäßig aus: im Release nennen.
 
-**Blocker / Offene Fragen:** Klicktest der Modulseite steht aus (Positions-Sync als Dry-Run).
+**Blocker / Offene Fragen:** Klicktest der Modulseite steht aus (Positions-Sync als Dry-Run und
+echt, mit Schalter aus und an).
 
 **Stolperfallen:**
 - Admin-Services nie ohne `wsc`-Präfix registrieren.

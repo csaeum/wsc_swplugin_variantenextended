@@ -38,10 +38,18 @@ class VariantPositionSyncController extends AbstractController
     {
         $data = $this->getRequestData($request);
 
+        // Writing must be requested explicitly, a missing or unreadable value stays a preview
+        $dryRun     = filter_var($data['dryRun'] ?? true, \FILTER_VALIDATE_BOOL, \FILTER_NULL_ON_FAILURE) ?? true;
+        $productIds = $this->extractProductIds($data);
+
+        if (!$dryRun && $productIds === [] && !filter_var($data['allProducts'] ?? false, \FILTER_VALIDATE_BOOL)) {
+            return new JsonResponse(['success' => false, 'error' => 'No products selected'], 400);
+        }
+
         return $this->runSync(
             new SyncOptions(
-                dryRun: (bool) ($data['dryRun'] ?? false),
-                productIds: $this->extractProductIds($data)
+                dryRun: $dryRun,
+                productIds: $productIds
             ),
             $context
         );
@@ -78,6 +86,8 @@ class VariantPositionSyncController extends AbstractController
             return new JsonResponse([
                 'success' => true,
                 'data'    => [
+                    'active'         => $this->syncService->isActive(),
+                    'dryRun'         => $options->dryRun,
                     'unchangedCount' => $result->unchangedCount,
                     'skippedCount'   => $result->skippedCount,
                     'updatedCount'   => $result->updatedCount,

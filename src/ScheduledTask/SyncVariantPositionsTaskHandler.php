@@ -47,6 +47,12 @@ class SyncVariantPositionsTaskHandler extends ScheduledTaskHandler
             return;
         }
 
+        if (!$this->syncService->isActive()) {
+            $this->logger->info('WSC VariantPositionSync: Funktion deaktiviert (syncVariantPositionsActive), kein Sync');
+
+            return;
+        }
+
         $batchSize = (int) ($this->configService->get('WSCSWPluginVariantenExtended.config.batchSize') ?? 500);
 
         $options = new SyncOptions(

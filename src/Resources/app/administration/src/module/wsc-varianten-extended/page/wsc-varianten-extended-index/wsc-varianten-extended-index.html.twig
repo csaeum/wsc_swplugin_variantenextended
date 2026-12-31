@@ -79,6 +79,9 @@
                                 <sw-alert v-if="syncDryRun" variant="info" :title="$tc('wsc-varianten-extended.sync.dryRunInfoTitle')">
                                     {{ $tc('wsc-varianten-extended.sync.dryRunInfoText') }}
                                 </sw-alert>
+                                <sw-alert v-else-if="!syncResult.active" variant="warning" :title="$tc('wsc-varianten-extended.sync.inactiveWarningTitle')">
+                                    {{ $tc('wsc-varianten-extended.sync.inactiveWarningText') }}
+                                </sw-alert>
                                 <sw-alert v-else variant="success" :title="$tc('wsc-varianten-extended.sync.completeTitle')">
                                     {{ $tc('wsc-varianten-extended.sync.completeText') }}
                                 </sw-alert>

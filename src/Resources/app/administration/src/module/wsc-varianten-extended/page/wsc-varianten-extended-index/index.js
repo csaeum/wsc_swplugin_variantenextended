@@ -119,15 +119,19 @@ Component.register('wsc-varianten-extended-index', {
             this.syncShowResults = false;
 
             try {
-                const result = await this.wscVariantPositionSyncService.sync({
-                    dryRun: this.syncDryRun,
-                    productIds: this.syncMode === 'all' ? [] : productIds
-                });
+                const payload = { dryRun: this.syncDryRun };
+                if (this.syncMode === 'all') {
+                    payload.allProducts = true;
+                } else {
+                    payload.productIds = productIds;
+                }
+
+                const result = await this.wscVariantPositionSyncService.sync(payload);
 
                 this.syncResult = result.data;
                 this.syncShowResults = true;
 
-                if (result.success) {
+                if (result.success && (this.syncResult.active || this.syncDryRun)) {
                     const key = this.syncDryRun
                         ? 'wsc-varianten-extended.sync.notifications.previewSuccess'
                         : 'wsc-varianten-extended.sync.notifications.success';
