@@ -23,7 +23,7 @@ use Symfony\Component\Messenger\Attribute\AsMessageHandler;
 use WSC\SWPlugin\VariantenExtended\Service\ValueObject\SyncOptions;
 use WSC\SWPlugin\VariantenExtended\Service\VariantPositionSyncService;
 
-#[AsMessageHandler]
+#[AsMessageHandler(handles: SyncVariantPositionsTask::class)]
 class SyncVariantPositionsTaskHandler extends ScheduledTaskHandler
 {
     private LoggerInterface $logger;
@@ -39,14 +39,6 @@ class SyncVariantPositionsTaskHandler extends ScheduledTaskHandler
     ) {
         parent::__construct($scheduledTaskRepository, $logger);
         $this->logger = $logger;
-    }
-
-    /**
-     * @return iterable<int, class-string>
-     */
-    public static function getHandledMessages(): iterable
-    {
-        return [SyncVariantPositionsTask::class];
     }
 
     public function run(): void
