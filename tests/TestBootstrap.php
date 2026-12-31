@@ -11,13 +11,26 @@ declare(strict_types=1);
  * that is bundled with this source code in the file LICENSE.
  */
 
-use Shopware\Core\TestBootstrapper;
+/**
+ * Unit-Tests ohne Datenbank und Kernel. Der Autoloader kommt aus dem Plugin-Verzeichnis (CI),
+ * aus dem Shop (Plugin unter custom/plugins) oder aus der Variable SHOPWARE_AUTOLOAD.
+ */
+$candidates = array_filter([
+    getenv('SHOPWARE_AUTOLOAD') ?: null,
+    __DIR__ . '/../vendor/autoload.php',
+    __DIR__ . '/../../../../vendor/autoload.php',
+]);
 
-$loader = (new TestBootstrapper())
-    ->addCallingPlugin()
-    ->addActivePlugins('WSCSWPluginVariantenExtended')
-    ->setForceInstallPlugins(true)
-    ->bootstrap()
-    ->getClassLoader();
+foreach ($candidates as $autoload) {
+    if (!is_file($autoload)) {
+        continue;
+    }
 
-$loader->addPsr4('WSC\\WSCSWPluginVariantenExtended\\Tests\\', __DIR__);
+    $loader = require $autoload;
+    $loader->addPsr4('WSC\\SWPlugin\\VariantenExtended\\', __DIR__ . '/../src/');
+    $loader->addPsr4('WSC\\SWPlugin\\VariantenExtended\\Tests\\', __DIR__ . '/');
+
+    return;
+}
+
+throw new RuntimeException('No vendor/autoload.php found, set SHOPWARE_AUTOLOAD.');

@@ -2,14 +2,18 @@
 
 **Aktives Issue:** noch keins (Mehrsprachigkeit ist als #5 erfasst, gehört nicht zu diesem Branch).
 
-**Nächster Schritt:** Auf `fix/admin-service-name` weitere Korrekturen sammeln, danach ein Pull
-Request, dann der Tag. Version in `composer.json` vor dem Tag an den Release-Monat anpassen.
-Der Schalter `syncVariantPositionsActive` ist neu und standardmäßig aus: im Release nennen.
+**Nächster Schritt:** `fix/admin-service-name` pushen, Pull Request anlegen, CI prüfen, mergen, dann
+Tag. `composer.json` steht auf 2026.12.5: gilt nur für einen Tag im Dezember 2026.
 
-**Blocker / Offene Fragen:** PHPStan und CS-Fixer sind für diesen Branch noch nicht gelaufen
-(erst in der CI nach dem Push). Läufe mit mehr als einem Paket (über 20 Vaterartikel) nur per
-Node-Test geprüft. Im Release nennen: Listing zeigt keine inaktiven Varianten mehr, ab
-Shopware 6.7.13 echte Seitenaufteilung im Variantenlisting.
+**Blocker / Offene Fragen:** keine. PHPStan, CS-Fixer und PHPUnit liefen lokal ohne Befund; die
+Formatmeldungen der lokalen `shopware-cli` gab es schon auf `main`. Läufe mit mehr als einem Paket
+(über 20 Vaterartikel) nur per Node-Test geprüft.
+
+**Im Release nennen:**
+- Schalter `syncVariantPositionsActive` ist neu und standardmäßig aus.
+- Modulseite und Endpunkte verlangen Produktrechte.
+- Listing zeigt keine inaktiven Varianten mehr, Produkte ohne Varianten bleiben erhalten; ab
+  Shopware 6.7.13 echte Seitenaufteilung im Variantenlisting.
 
 **Stolperfallen:**
 - Admin-Services nie ohne `wsc`-Präfix registrieren.

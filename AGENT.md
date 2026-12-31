@@ -52,18 +52,18 @@ aktivierbar und verfügen jeweils über einen eigenen Debug-Modus.
 - PHP: gemäß DDEV-Konfiguration
 - Plugin-Namespace: `WSC\SWPlugin\VariantenExtended`
 - Plugin-Klasse: `WSCSWPluginVariantenExtended`
-- Lizenz: GPL-3.0-or-later
+- Lizenz: AGPL-3.0-or-later (Header in jeder Quelldatei, prüft PHP-CS-Fixer)
 - Autor: Christian – web-seo-consulting.eu
 
 ## Verzeichnisse
 - **Plugin-Quellcode (nur hier editieren):**
-  ~/Entwicklungsumgebung/PHPStorm/SW-Plugins/WSC_SWPlugin_VariantenExtended
+  ~/Entwicklungsumgebung/Forgejo/SW-Plugins/wsc_swplugin_variantenextended
 
 - **DDEV Test-Shop (nur lesen/testen, NIEMALS direkt editieren):**
   ~/Entwicklungsumgebung/ddev/sw6-plugin
 
 - **Deployment-Zielpfad im DDEV-Shop:**
-  ~/Entwicklungsumgebung/ddev/sw6-plugin/custom/plugins/WSC_SWPlugin_VariantenExtended
+  ~/Entwicklungsumgebung/ddev/sw6-plugin/custom/plugins/wsc_swplugin_variantenextended
   Claude kopiert geänderte Dateien vom Plugin-Quellcode dorthin.
   Niemals direkt im DDEV-Shop editieren.
 
@@ -84,8 +84,10 @@ cd ~/Entwicklungsumgebung/ddev/sw6-plugin
 ## Plugin-Struktur
 
 ```
-WSC_SWPlugin_VariantenExtended/
+wsc_swplugin_variantenextended/
 ├── composer.json
+├── .forgejo/                                  # CI und Prüfskripte (CICD-Actions.md)
+├── tests/                                     # Unit-Tests ohne Datenbank
 └── src/
     ├── WSCSWPluginVariantenExtended.php
     ├── Command/
@@ -113,7 +115,7 @@ WSC_SWPlugin_VariantenExtended/
     │       ├── VariantImageOptions.php              # dryRun, includeParentImages, productIds
     │       └── VariantImageResult.php               # Statistiken/Preview/Warnungen/Fehler
     ├── Subscriber/
-    │   ├── VariantenListingSubscriber.php           # ProductListingResultEvent → Children
+    │   ├── VariantenListingSubscriber.php           # Listing: product.children + Variantenlisting
     │   ├── VariantenDetailSubscriber.php            # ProductPageLoadedEvent → page.product.children
     │   └── SystemConfigSubscriber.php               # Interval-Änderung → DB-Update
     ├── Twig/
@@ -128,7 +130,7 @@ WSC_SWPlugin_VariantenExtended/
                 └── src/
                     ├── main.js
                     ├── service/
-                    │   ├── index.js
+                    │   ├── index.js                      # registriert die wsc*-Services
                     │   ├── sync.service.js          # API-Aufruf Variantenposition-Sync
                     │   ├── variant-update.service.js # API-Aufruf Varianten-Updater
                     │   └── variant-image.service.js # API-Aufruf Varianten-Bilder
@@ -141,15 +143,23 @@ WSC_SWPlugin_VariantenExtended/
                             │   └── fr-FR.json
                             └── page/
                                 └── wsc-varianten-extended-index/
-                                    ├── index.js      # 2 Karten: Sync + Updater, gemeinsame Produktauswahl
+                                    ├── index.js      # 3 Karten: Sync, Updater, Bilder
+                                    ├── batch.js      # Läufe in Paketen zu 20 Vaterartikeln
                                     ├── wsc-varianten-extended-index.html.twig
                                     └── wsc-varianten-extended-index.scss
 ```
 
-Admin-UI: Beide Funktionen liegen auf **einer** Settings-Seite (Einstellungen → Erweiterungen).
-Die Produktauswahl ist vereinheitlicht: Modus „bestimmte Produkte" (Multi-Select `sw-entity-multi-id-select`,
-nur Vaterartikel mit Varianten) oder „alle Produkte mit Varianten". Sync sendet Produkt-IDs
-(`SyncOptions.productIds`, SQL `IN`), der Updater sendet/auflöst Artikelnummern.
+Admin-UI: Alle drei Funktionen liegen auf **einer** Settings-Seite (Einstellungen → Erweiterungen).
+Modus „bestimmte Produkte" (nur Vaterartikel mit Varianten) oder „alle Produkte mit Varianten".
+Der Sync sendet Produkt-IDs bzw. `allProducts`. Updater und Bilder senden die Produkt-IDs in
+Paketen zu 20 (`batch.js`) und addieren die Ergebnisse.
+
+### Regeln für das Admin-Modul
+- Service-Namen sind im Admin global. Jeder eigene Service beginnt mit `wsc`
+  (`wscVariantPositionSyncService`, `wscVariantUpdateService`, `wscVariantImageService`), sonst
+  ersetzt er einen Core-Service (`syncService` hatte das Speichern im Admin lahmgelegt).
+- Jede Admin-Route hat ein `_acl` (`product:update` für Schreiben, `product:read` für Vorschau
+  und Konfiguration). Das Modul verlangt `product.editor`.
 
 Hinweis: Für den Varianten-Updater werden **keine** Migrations/DB-Tabellen angelegt
 (schlanke synchrone Portierung – DB-Teil ist Roadmap, siehe README).
@@ -163,14 +173,14 @@ Hinweis: Für den Varianten-Updater werden **keine** Migrations/DB-Tabellen ange
 | `variantenExtendedActive` | bool | false   | Funktion 1 ein-/ausschalten  |
 | `variantenExtendedDebug`  | bool | false   | Debug-Logging für Funktion 1 |
 
-### Karte 2 – Scheduled Task (Variantenposition)
+### Karte 2 – Sync-Verhalten (Variantenposition), automatischer Lauf
 
 | Schlüssel               | Typ  | Default | Beschreibung                                       |
 |-------------------------|------|---------|----------------------------------------------------|
 | `scheduledTaskEnabled`  | bool | false   | Automatische Hintergrundsynchronisation aktivieren |
 | `scheduledTaskInterval` | int  | 3600    | Intervall in Sekunden (3600 = 1h, 86400 = 1 Tag)  |
 
-### Karte 3 – Sync-Verhalten (Variantenposition)
+Gleiche Karte, Schalter und Verhalten:
 
 | Schlüssel                    | Typ  | Default | Beschreibung                            |
 |------------------------------|------|---------|-----------------------------------------|
@@ -178,7 +188,7 @@ Hinweis: Für den Varianten-Updater werden **keine** Migrations/DB-Tabellen ange
 | `syncVariantPositionsDebug`  | bool | false   | Debug-Logging für Funktion 2           |
 | `batchSize`                  | int  | 500     | Datensätze pro Batch beim Sync         |
 
-### Karte 4 – Varianten-Updater (Namen & Nummern)
+### Karte 3 – Varianten-Updater (Namen & Nummern)
 
 | Schlüssel                       | Typ  | Default | Beschreibung                                      |
 |---------------------------------|------|---------|---------------------------------------------------|
@@ -189,7 +199,7 @@ Hinweis: Für den Varianten-Updater werden **keine** Migrations/DB-Tabellen ange
 | `variantUpdaterNameOnly`        | bool | false   | Standard: nur Namen aktualisieren                 |
 | `variantUpdaterNumberOnly`      | bool | false   | Standard: nur Nummern aktualisieren               |
 
-### Karte 5 – Varianten-Bilder
+### Karte 4 – Varianten-Bilder
 
 | Schlüssel                   | Typ  | Default | Beschreibung                                           |
 |-----------------------------|------|---------|--------------------------------------------------------|
@@ -197,7 +207,7 @@ Hinweis: Für den Varianten-Updater werden **keine** Migrations/DB-Tabellen ange
 | `variantImageDebug`         | bool | false   | Debug-Logging für Varianten-Bilder                     |
 | `variantImageIncludeParent` | bool | false   | Default für den Admin-Schalter „Vaterartikel-Bilder anhängen" |
 
-### Karte 6 – Varianten auf der Produktdetailseite
+### Karte 5 – Varianten auf der Produktdetailseite
 
 | Schlüssel                | Typ  | Default | Beschreibung                                          |
 |--------------------------|------|---------|------------------------------------------------------|
@@ -209,13 +219,21 @@ Hinweis: Für den Varianten-Updater werden **keine** Migrations/DB-Tabellen ange
 ### Funktion 1 – Varianten im Listing (VariantenListingSubscriber)
 1. **Event:** `ProductListingResultEvent`
 2. **Guard:** Prüft `variantenExtendedActive` – bei `false` sofortiger Abbruch.
-3. **Logik:** Für jedes gelistete Produkt werden via `ProductRepository` die Kinder
-   (Varianten) mit deren `productNumber` nachgeladen und ins Produkt-Objekt gesetzt.
+3. **Logik:** Die Kinder aller gelisteten Produkte werden mit **einer** Abfrage über das
+   `sales_channel.product.repository` geladen (nur aktive, sichtbare Varianten) und je Produkt gesetzt.
 4. **Ziel:** Im Twig-Template ist `product.children` befüllt.
 5. **Ausgabe:** Varianten-SKUs kommasepariert als `data-sku` HTML-Attribut,
    z. B. für das Trusted Shops Widget.
 6. **Debug:** Bei `variantenExtendedDebug = true` werden geladene Children und
    deren SKUs mit Produkt-ID ins Shopware-Log geschrieben.
+
+### Variantenlisting per Kategorie (Teil des VariantenListingSubscriber)
+1. **Schalter:** Custom Field `custom_kategorien_wsc_zusatzfelder_variantenlisting` an der Kategorie,
+   unabhängig von `variantenExtendedActive`.
+2. **Ab Shopware 6.7.13:** `ProductListingCriteriaEvent` setzt `ProductListingLoader::STATE_SKIP_ADD_GROUPING`
+   und filtert Vaterartikel aus. Shopware listet die Varianten selbst (Seitenzählung stimmt).
+3. **Ältere Versionen:** `ProductListingResultEvent` ersetzt die Treffer durch ihre Varianten.
+4. Produkte ohne Varianten bleiben in beiden Fällen im Listing.
 
 ### Funktion 2 – Variantenposition synchronisieren (VariantPositionSyncService)
 1. **Kernlogik:** SQL-Abgleich zwischen `product_configurator_setting.position`
@@ -226,14 +244,16 @@ Hinweis: Für den Varianten-Updater werden **keine** Migrations/DB-Tabellen ange
 3. **Dry-Run:** `SyncOptions::dryRun = true` simuliert den Sync ohne DB-Schreibzugriff.
 4. **Ergebnis:** `SyncResult` liefert `updatedCount`, `unchangedCount`, `skippedCount`,
    `executionTime`, `success` und optional `errorMessage`.
-5. **Guard:** `VariantPositionSyncService` und `SyncVariantPositionsTaskHandler` prüfen
-   `syncVariantPositionsActive` bzw. `scheduledTaskEnabled` – bei `false` kein Sync.
+5. **Guard:** Ohne `syncVariantPositionsActive` schreibt `VariantPositionSyncService` nichts
+   (Vorschau geht weiter). Der Scheduled Task braucht zusätzlich `scheduledTaskEnabled`.
+   Der Endpunkt ist ohne Angabe ein Dry-Run; Schreiben ohne `productIds` verlangt `allProducts`.
 6. **Debug:** Bei `syncVariantPositionsDebug = true` werden betroffene Produkte,
    alte und neue Positionswerte sowie Laufzeit ins Shopware-Log geschrieben.
 
 ### Scheduled Task (SyncVariantPositionsTask + Handler)
 1. Task-Name: `wsc.sync_variant_positions`, Default-Intervall: 3600 Sekunden.
-2. Handler prüft `scheduledTaskEnabled` – bei `false` nur Info-Log, kein Sync.
+2. Handler reagiert nur auf `SyncVariantPositionsTask` (`#[AsMessageHandler(handles: ...)]`) und
+   prüft `scheduledTaskEnabled` und `syncVariantPositionsActive`.
 3. `batchSize` wird aus der Plugin-Konfiguration gelesen.
 4. Erfolg und Fehler werden vollständig ins Shopware-Log geschrieben.
 
@@ -244,7 +264,7 @@ Hinweis: Für den Varianten-Updater werden **keine** Migrations/DB-Tabellen ange
 - Fallback auf `SyncVariantPositionsTask::getDefaultInterval()` bei ungültigem Wert.
 
 ### Admin-Modul (Vue.js)
-- Gemeinsames Modul `wsc-varianten-extended` (settingsItem, Gruppe „plugins") mit zwei Karten.
+- Gemeinsames Modul `wsc-varianten-extended` (settingsItem, Gruppe „plugins") mit drei Karten.
 - Karte „Variantenposition synchronisieren" ruft `VariantPositionSyncController` per REST-API auf.
 - Snippets in `de-DE`, `en-GB`, `fr-FR`.
 
@@ -300,37 +320,12 @@ Hinweis: Für den Varianten-Updater werden **keine** Migrations/DB-Tabellen ange
 6. **Debug:** Bei `variantenDetailDebug = true` werden Produkt-ID, aufgelöste `parentId`
    und die geladenen SKUs ins Shopware-Log geschrieben.
 
-## composer.json (Zielzustand)
-```json
-{
-    "name": "wsc/wsc-sw-plugin-varianten-extended",
-    "description": "Extends Shopware 6 product listings with variant children and syncs variant positions",
-    "type": "shopware-platform-plugin",
-    "version": "1.0.0",
-    "license": "GPL-3.0-or-later",
-    "authors": [
-        {
-            "name": "Christian",
-            "homepage": "https://web-seo-consulting.eu"
-        }
-    ],
-    "require": {
-        "shopware/core": "~6.6.0 || ~6.7.0"
-    },
-    "extra": {
-        "shopware-plugin-class": "WSC\\SWPlugin\\VariantenExtended\\WSCSWPluginVariantenExtended",
-        "label": {
-            "de-DE": "Varianten Extended",
-            "en-GB": "Varianten Extended"
-        }
-    },
-    "autoload": {
-        "psr-4": {
-            "WSC\\SWPlugin\\VariantenExtended\\": "src/"
-        }
-    }
-}
-```
+## composer.json
+Maßgeblich ist die Datei selbst. `version` entspricht dem Release-Tag (`v2026-12-1` = `2026.12.1`).
+
+## Tests
+Unit-Tests ohne Datenbank und Kernel (`tests/`), laufen im CI-Job `php`. Lokal im DDEV mit einer
+Kopie des Plugins: `SHOPWARE_AUTOLOAD=/var/www/html/vendor/autoload.php phpunit`.
 
 ## Admin-Build
 - Der kompilierte Admin-Build liegt in `src/Resources/public/administration/` und ist **im Repo
@@ -348,5 +343,6 @@ Hinweis: Für den Varianten-Updater werden **keine** Migrations/DB-Tabellen ange
 - NIEMALS `updateVariants()` ohne Guard auf `variantUpdaterActive` schreiben lassen
 - NIEMALS `assignImages()` ohne Guard auf `variantImageActive` schreiben lassen
 - NIEMALS das Legacy-Plugin unter old-SW-Plugins editieren (nur lesen)
+- NIEMALS Admin-Services ohne `wsc`-Präfix und Admin-Routen ohne `_acl` anlegen
 
 ## Die Grunderstellung ist abgeschlossen. Bitte immer auf meinen Prompt warten und nichts machen!

@@ -48,7 +48,6 @@ export async function runInBatches(ids, request, onProgress) {
     let success = true;
 
     for (let offset = 0; offset < ids.length; offset += BATCH_SIZE) {
-        // eslint-disable-next-line no-await-in-loop
         const response = await request(ids.slice(offset, offset + BATCH_SIZE));
 
         success = success && response.success;
