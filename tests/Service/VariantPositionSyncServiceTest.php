@@ -17,6 +17,7 @@ use Doctrine\DBAL\Connection;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\NullLogger;
+use Shopware\Core\Defaults;
 use Shopware\Core\Framework\Context;
 use Shopware\Core\Framework\DataAbstractionLayer\EntityRepository;
 use Shopware\Core\Framework\Uuid\Uuid;
@@ -41,7 +42,11 @@ class VariantPositionSyncServiceTest extends TestCase
     public function testWritesOnlyWhenEnabledAndNotADryRun(bool $active, bool $dryRun, int $writes): void
     {
         $connection = $this->createMock(Connection::class);
-        $connection->method('fetchAllAssociative')->willReturn([[
+        // Positions differ per language, only the default language may be read
+        $connection->expects(static::once())->method('fetchAllAssociative')->with(
+            static::stringContains('pgot.language_id = UNHEX(?)'),
+            [Defaults::LANGUAGE_SYSTEM]
+        )->willReturn([[
             'setting_id_binary' => Uuid::randomBytes(),
             'option_id_binary' => Uuid::randomBytes(),
             'current_position' => 9,

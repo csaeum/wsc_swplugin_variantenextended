@@ -15,7 +15,7 @@ Dieses Plugin kombiniert sechs unabhängige Funktionen für Shopware 6:
 
 2. **Variantenlisting per Kategorie** – Ersetzt in einer markierten Kategorie die Hauptartikel vollständig durch ihre Varianten. Aktivierung erfolgt über ein Custom Field direkt an der Kategorie. Die Varianten werden mit Cover-Bild geladen und sind sofort im Listing sichtbar.
 
-3. **Variantenposition synchronisieren** – Gleicht die Positionen der `product_configurator_setting`-Tabelle mit den Positions-Werten aus `property_group_option_translation` ab und aktualisiert abweichende Einträge per Shopware DAL. Unterstützt Batch-Verarbeitung, Dry-Run-Modus und automatische Ausführung per Scheduled Task.
+3. **Variantenposition synchronisieren** – Gleicht die Positionen der `product_configurator_setting`-Tabelle mit den Positions-Werten aus `property_group_option_translation` ab und aktualisiert abweichende Einträge per Shopware DAL. Unterstützt Batch-Verarbeitung, Dry-Run-Modus und automatische Ausführung per Scheduled Task. Haben Optionen je Sprache verschiedene Positionen, gilt die der Standardsprache.
 
 4. **Varianten-Updater (Namen & Nummern)** – Generiert Variantennamen und Artikelnummern anhand frei konfigurierbarer Twig-Templates aus Vaterartikel und Eigenschafts-Optionen neu. Unterstützt Dry-Run, „nur Name"/„nur Nummer" und einen Duplikat-Schutz für Artikelnummern. Auslösbar per CLI oder über ein eigenes Admin-Modul. Läuft synchron.
 
@@ -189,6 +189,11 @@ einen Schalter **„Vaterartikel-Bilder anhängen"**.
 
 Generiert Variantennamen und Artikelnummern anhand der konfigurierten Twig-Templates (siehe Karte 3) neu.
 Vor dem Schreiben prüft der Updater, ob die Ziel-Artikelnummer bereits existiert (Duplikat-Schutz).
+
+**Mehrere Sprachen:** Namen werden für die Standardsprache und für jede Sprache erzeugt, in der der
+Vaterartikel einen eigenen Namen hat. Fehlt einer Option die Übersetzung, gilt die übergeordnete
+Sprache und danach die Standardsprache. Von Hand gepflegte Variantennamen in diesen Sprachen werden
+dabei überschrieben. Artikelnummern entstehen immer aus der Standardsprache.
 
 > **Guard:** Solange `variantUpdaterActive` deaktiviert ist, werden **keine** Änderungen gespeichert.
 > Eine Vorschau (Dry-Run) ist davon unabhängig jederzeit möglich.

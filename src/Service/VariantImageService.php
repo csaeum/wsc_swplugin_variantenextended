@@ -15,6 +15,7 @@ namespace WSC\SWPlugin\VariantenExtended\Service;
 
 use Doctrine\DBAL\Connection;
 use Psr\Log\LoggerInterface;
+use Shopware\Core\Content\Product\ProductCollection;
 use Shopware\Core\Content\Product\ProductEntity;
 use Shopware\Core\Framework\Context;
 use Shopware\Core\Framework\DataAbstractionLayer\Entity;
@@ -41,7 +42,7 @@ class VariantImageService
     private const CONFIG_PREFIX = 'WSCSWPluginVariantenExtended.config.';
 
     /**
-     * @param EntityRepository<EntityCollection<Entity>> $productRepository
+     * @param EntityRepository<ProductCollection>                 $productRepository
      * @param EntityRepository<EntityCollection<Entity>> $productMediaRepository
      */
     public function __construct(
@@ -117,7 +118,7 @@ class VariantImageService
         $criteria->addFilter(new EqualsFilter('parentId', null));
         $criteria->addAssociation('media');
 
-        $product = $this->productRepository->search($criteria, $context)->first();
+        $product = $this->productRepository->search($criteria, $context)->getEntities()->first();
 
         return $product instanceof ProductEntity ? $product : null;
     }
@@ -125,7 +126,7 @@ class VariantImageService
     /**
      * Lädt alle Varianten eines Vaterartikels inkl. Optionen und deren Eigenschaftsgruppe.
      */
-    public function loadVariants(string $parentId, Context $context): EntityCollection
+    public function loadVariants(string $parentId, Context $context): ProductCollection
     {
         $criteria = new Criteria();
         $criteria->addFilter(new EqualsFilter('parentId', $parentId));
@@ -148,12 +149,10 @@ class VariantImageService
         $criteria = new Criteria($ids);
         $products = $this->productRepository->search($criteria, $context);
 
-        $productNumbers = array_map(
-            static fn ($p) => $p instanceof ProductEntity ? $p->getProductNumber() : null,
-            $products->getElements()
-        );
-
-        return array_values(array_filter($productNumbers, static fn (?string $number) => $number !== null));
+        return array_values(array_map(
+            static fn (ProductEntity $product) => $product->getProductNumber(),
+            $products->getEntities()->getElements()
+        ));
     }
 
     /**
@@ -167,12 +166,10 @@ class VariantImageService
 
         $products = $this->productRepository->search($criteria, $context);
 
-        $productNumbers = array_map(
-            static fn ($p) => $p instanceof ProductEntity ? $p->getProductNumber() : null,
-            $products->getElements()
-        );
-
-        return array_values(array_filter($productNumbers, static fn (?string $number) => $number !== null));
+        return array_values(array_map(
+            static fn (ProductEntity $product) => $product->getProductNumber(),
+            $products->getEntities()->getElements()
+        ));
     }
 
     /**

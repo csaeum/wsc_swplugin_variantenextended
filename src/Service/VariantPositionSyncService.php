@@ -15,6 +15,7 @@ namespace WSC\SWPlugin\VariantenExtended\Service;
 
 use Doctrine\DBAL\Connection;
 use Psr\Log\LoggerInterface;
+use Shopware\Core\Defaults;
 use Shopware\Core\Framework\Context;
 use Shopware\Core\Framework\DataAbstractionLayer\Entity;
 use Shopware\Core\Framework\DataAbstractionLayer\EntityCollection;
@@ -167,9 +168,11 @@ class VariantPositionSyncService
             LEFT JOIN property_group_option_translation pgot
                 ON pcs.property_group_option_id = pgot.property_group_option_id
                 AND pgot.position IS NOT NULL
+                AND pgot.language_id = UNHEX(?)
         ';
 
-        $params           = [];
+        // Positions can differ per language: the default language decides
+        $params           = [Defaults::LANGUAGE_SYSTEM];
         $whereConditions  = [];
 
         if (!empty($options->productIds)) {
